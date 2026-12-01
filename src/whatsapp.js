@@ -171,7 +171,7 @@
   }
   var PICKCSS =
     '#wa-pick{position:fixed;z-index:2147483000;right:max(12px,calc(50vw - 240px + 12px));bottom:150px;width:40px;height:40px;border-radius:50%;border:0;background:var(--wa-btn);box-shadow:0 1px 4px rgba(0,0,0,.2);font-size:19px;line-height:40px;text-align:center;cursor:pointer;padding:0;}' +
-    '#wa-pick-panel{position:fixed;z-index:2147483001;right:max(12px,calc(50vw - 240px + 12px));bottom:198px;width:264px;background:var(--wa-cb);color:var(--wa-tx);border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.22);padding:14px;display:none;font-family:Pretendard,-apple-system,sans-serif;}' +
+    '#wa-pick-panel{position:fixed;z-index:2147483001;right:max(12px,calc(50vw - 240px + 12px));bottom:198px;width:264px;background:var(--wa-cb)!important;color:var(--wa-tx);border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.22);padding:14px;display:none;font-family:Pretendard,-apple-system,sans-serif;}' +
     '#wa-pick-panel.open{display:block;}' +
     '#wa-pick-panel .wa-pt{font-weight:700;font-size:14px;margin:0 2px 10px;color:var(--wa-tx);}' +
     '#wa-pick-panel .wa-pg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px 6px;}' +
@@ -181,7 +181,7 @@
     '#wa-pick-panel button i u{position:absolute;left:5px;bottom:8px;width:24px;height:9px;border-radius:5px;}' +
     '#wa-pick-panel button.on i{box-shadow:0 0 0 2px var(--wa-gr);}' +
     '#wa-pick-panel button.on{color:var(--wa-tx);font-weight:700;}' +
-    '#wa-pick-panel .wa-rnd{margin-top:12px;width:100%;flex-direction:row;justify-content:center;padding:9px;border-radius:999px;background:var(--wa-chip);font-size:13px;color:var(--wa-tx);}' +
+    '#wa-pick-panel .wa-rnd{margin-top:12px;width:100%;flex-direction:row;justify-content:center;padding:9px;border-radius:999px;background:var(--wa-chip)!important;font-size:13px;color:var(--wa-tx);}' +
     '#wa-pick-panel .wa-rnd.on{box-shadow:0 0 0 2px var(--wa-gr);font-weight:700;}' +
     '@media(max-width:860px){#wa-pick{bottom:132px;right:10px;}#wa-pick-panel{right:10px;bottom:180px;}}';
   var fl = document.createElement("link");
