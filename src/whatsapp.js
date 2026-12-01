@@ -216,7 +216,7 @@
   nbv.id = "wa-nb";
   function applyNb() {
     nbv.textContent = NB === "clear"
-      ? '[data-sentry-component="NarratorBubble"]>div,[data-sentry-component="InfoBoxContentView"]{background:transparent!important;background-color:transparent!important;box-shadow:none!important;}[data-sentry-component="NarratorBubble"] *,[data-sentry-component="InfoBoxContentView"] *{color:var(--wa-em)!important;-webkit-text-fill-color:var(--wa-em)!important;}'
+      ? 'html body [data-sentry-component="NarratorBubble"]>div,html body [data-sentry-component="InfoBoxContentView"]{background:transparent!important;background-color:transparent!important;box-shadow:none!important;}html body [data-sentry-component="NarratorBubble"] *,html body [data-sentry-component="InfoBoxContentView"] *{color:var(--wa-em)!important;-webkit-text-fill-color:var(--wa-em)!important;}'
       : "";
     if (!nbv.isConnected) document.head.appendChild(nbv);
     try { sessionStorage.setItem("wa-nb", NB); } catch (e) {}
