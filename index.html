@@ -4,39 +4,53 @@
 <meta name="description" content="제타 채팅방을 왓츠앱처럼 바꿔주는 유저스크립트">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-:root{--bg:#EFEAE2;--tx:#111b21;--sub:#667781;--gr:#25D366;--grd:#128C7E;--ub:#D9FDD3}
+:root{--bg:#EFEAE2;--tx:#111b21;--sub:#667781;--gr:#21A963;--grd:#128C7E;--ub:#D9FDD3;--cb:#fff;--hb:#F0EDE6;--nb:#FFF5CC;--nt:#4A4135;--tick:#53bdeb;--em:#3b4a54;--chip:#F0F2F5;--line:#d1d7db}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg) url(doodle.svg) 0 0/520px;color:var(--tx);font-family:Pretendard,-apple-system,sans-serif;word-break:keep-all;line-height:1.6}
-.top{background:#F0F2F5;border-bottom:1px solid #d1d7db;position:sticky;top:0;z-index:5}
+body{margin:0;background:var(--bg) var(--dd,url(doodle.svg)) 0 0/520px;transition:background-color .2s;color:var(--tx);font-family:Pretendard,-apple-system,sans-serif;word-break:keep-all;line-height:1.6}
+.top{background:var(--hb);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 .top .in{max-width:560px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
 .av{width:40px;height:40px;border-radius:50%;background:var(--gr);display:grid;place-items:center;color:#fff;font-size:22px;flex:none}
 .top b{display:block;font-size:17px}.top small{color:var(--sub);font-size:13px}
 .wrap{max-width:560px;margin:0 auto;padding:18px 14px 60px}
-.sys{margin:0 auto 18px;width:fit-content;max-width:92%;background:#FFF5CC;color:#54656f;font-size:13px;padding:6px 12px;border-radius:8px;text-align:center;box-shadow:0 1px .5px rgba(0,0,0,.13)}
+.sys{margin:0 auto 18px;width:fit-content;max-width:92%;background:var(--nb);color:var(--nt);font-size:13px;padding:6px 12px;border-radius:8px;text-align:center;box-shadow:0 1px .5px rgba(0,0,0,.13)}
 .b{position:relative;width:fit-content;max-width:88%;padding:9px 12px 20px;margin:6px 0;border-radius:10px;box-shadow:0 1px .5px rgba(0,0,0,.13);font-size:15.5px}
-.b.l{background:#fff;border-top-left-radius:2px}
+.b.l{background:var(--cb);border-top-left-radius:2px}
 .b.r{background:var(--ub);margin-left:auto;border-top-right-radius:2px}
 .b .t{position:absolute;right:10px;bottom:4px;font-size:11px;color:var(--sub)}
-.b.r .t::after{content:" ✓✓";color:#53bdeb;letter-spacing:-2px}
-.b em{color:#3b4a54}
-.card{background:#fff;border-radius:12px;padding:18px;margin:16px 0;box-shadow:0 1px .5px rgba(0,0,0,.13)}
+.b.r .t::after{content:" ✓✓";color:var(--tick);letter-spacing:-2px}
+.b em{color:var(--em)}.b{color:var(--tx)}
+.card{background:var(--cb);color:var(--tx);border-radius:12px;padding:18px;margin:16px 0;box-shadow:0 1px .5px rgba(0,0,0,.13)}
 .card h2{font-size:16px;margin:0 0 10px;color:var(--grd)}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;border-radius:999px;font:700 16px Pretendard,sans-serif;text-decoration:none;background:var(--gr);color:#fff;border:0}
 .btn:active{background:var(--grd)}
-.tabs{display:flex;gap:6px;background:#F0F2F5;border-radius:999px;padding:4px;margin-bottom:14px}
+.tabs{display:flex;gap:6px;background:var(--chip);border-radius:999px;padding:4px;margin-bottom:14px}
 .tab{flex:1;padding:8px 0;border:0;border-radius:999px;background:transparent;font:600 14px Pretendard,sans-serif;color:var(--sub);cursor:pointer}
-.tab.on{background:#fff;color:var(--tx);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.tab.on{background:var(--cb);color:var(--tx);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .pane{display:none}.pane.on{display:block}
 ol,ul{margin:0;padding-left:20px;font-size:15px}li{margin:6px 0}
-code{background:#F0F2F5;padding:1px 6px;border-radius:5px;font-size:13.5px}
+code{background:var(--chip);padding:1px 6px;border-radius:5px;font-size:13.5px}
 .note{font-size:13.5px;color:var(--sub);margin:10px 0 0}
+.pick{display:grid;grid-template-columns:repeat(5,1fr);gap:10px 6px}
+.pick button{border:0;background:none;padding:0;cursor:pointer;font:500 12px Pretendard,sans-serif;color:var(--sub);display:flex;flex-direction:column;align-items:center;gap:5px}
+.pick i{display:block;width:46px;height:46px;border-radius:14px;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+.pick i s{position:absolute;right:6px;top:9px;width:24px;height:10px;border-radius:5px}
+.pick i u{position:absolute;left:6px;bottom:9px;width:26px;height:10px;border-radius:5px}
+.pick button.on i{box-shadow:0 0 0 2.5px var(--gr)}.pick button.on{color:var(--tx);font-weight:700}
+.top b{color:var(--tx)}.card li,.card p{color:var(--tx)}.note{color:var(--sub)!important}
+a{color:var(--gr)}
 </style></head><body>
 <div class="top"><div class="in"><div class="av">💬</div><div><b>제타 왓츠앱 테마</b><small>유저스크립트 · 자동 업데이트</small></div></div></div>
 <div class="wrap">
 <div class="sys">🔒 제타 채팅방이 이렇게 바뀌어요</div>
 <div class="b l"><em>창밖을 보다가 고개를 돌린다.</em><br>오늘 저녁 뭐 먹을래?<span class="t">21:04</span></div>
 <div class="b r">아무거나 다 좋아<span class="t">21:05</span></div>
-<div class="sys" style="font-style:italic">내레이션은 이렇게 노란 안내 칸으로 나와요</div>
+<div class="sys" style="font-style:italic">내레이션은 이렇게 안내 칸으로 나와요</div>
+
+<div class="card">
+<h2>🎨 테마 미리 써보기</h2>
+<div class="pick" id="pick"></div>
+<p class="note">눌러보면 이 페이지가 그 테마로 바뀌어요. 설치하면 채팅방 입력창 옆 🎨 버튼으로 똑같이 고를 수 있고, 들어올 때마다 랜덤도 돼요.</p>
+</div>
 
 <div class="card">
 <h2>뭐가 바뀌어?</h2>
@@ -83,5 +97,38 @@ code{background:#F0F2F5;padding:1px 6px;border-radius:5px;font-size:13.5px}
 </ul>
 </div>
 </div>
-<script>document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab,.pane').forEach(e=>e.classList.remove('on'));t.classList.add('on');document.getElementById(t.dataset.p).classList.add('on')})</script>
+<script>
+var THEMES = {
+    classic:  { n: "클래식",   bg: "#EFEAE2", dd: "#CDBFA3", hb: "#F0EDE6", pn: "#F0F2F5", gr: "#21A963", tx: "#111B21", sub: "#667781", ub: "#D9FDD3", cb: "#FFFFFF", btn: "#FFFFFF", nb: "#FFF5CC", nt: "#4A4135", tick: "#53BDEB", em: "#3B4A54", chip: "#F0F2F5", line: "#E3E3E3" },
+    dark:     { n: "다크",     bg: "#0B141A", dd: "#1C2A31", hb: "#202C33", pn: "#202C33", gr: "#00A884", tx: "#E9EDEF", sub: "#8696A0", ub: "#005C4B", cb: "#202C33", btn: "#2A3942", nb: "#1F2A30", nt: "#FFD279", tick: "#53BDEB", em: "#C3CDD2", chip: "#2A3942", line: "#2F3B43" },
+    mint:     { n: "민트",     bg: "#E3F4EE", dd: "#A9D8C7", hb: "#F1FAF6", pn: "#EAF6F1", gr: "#14A37F", tx: "#10201B", sub: "#5E7A70", ub: "#C7F0E2", cb: "#FFFFFF", btn: "#FFFFFF", nb: "#FFF6D2", nt: "#4A4135", tick: "#1FA7D9", em: "#36504A", chip: "#E6F3EE", line: "#D3E8E0" },
+    lavender: { n: "라벤더",   bg: "#ECE8F6", dd: "#C9BFE6", hb: "#F5F2FB", pn: "#F1EEF9", gr: "#7C5CC4", tx: "#1C1530", sub: "#716A86", ub: "#E2D9FA", cb: "#FFFFFF", btn: "#FFFFFF", nb: "#FFF5DA", nt: "#4A4135", tick: "#7C5CC4", em: "#463D5E", chip: "#EEEAF8", line: "#DDD6EF" },
+    sakura:   { n: "벚꽃",     bg: "#F9E9EE", dd: "#EBC2CF", hb: "#FDF4F6", pn: "#FBEEF2", gr: "#E0608A", tx: "#2A1219", sub: "#8A6B74", ub: "#FFD9E5", cb: "#FFFFFF", btn: "#FFFFFF", nb: "#FFF6DD", nt: "#4A4135", tick: "#E0608A", em: "#5A3C45", chip: "#FBEEF2", line: "#F0D6DE" },
+    sky:      { n: "하늘",     bg: "#E4F0FA", dd: "#B4D2EC", hb: "#F2F8FD", pn: "#EAF3FB", gr: "#2F8FDB", tx: "#0F1D2A", sub: "#62778A", ub: "#D3E9FB", cb: "#FFFFFF", btn: "#FFFFFF", nb: "#FFF6D6", nt: "#4A4135", tick: "#2F8FDB", em: "#3A4D5E", chip: "#E7F1FA", line: "#D2E2F0" },
+    lemon:    { n: "레몬",     bg: "#FBF6DC", dd: "#E7DA9C", hb: "#FEFBEA", pn: "#FCF8E6", gr: "#D4A300", tx: "#221D08", sub: "#7E7655", ub: "#FFF1A8", cb: "#FFFFFF", btn: "#FFFFFF", nb: "#FFFFFF", nt: "#5A5130", tick: "#E0A800", em: "#4D4630", chip: "#F8F2D6", line: "#EDE5BF" },
+    coral:    { n: "코랄",     bg: "#FCEBE4", dd: "#F1C3B2", hb: "#FEF5F1", pn: "#FCF0EA", gr: "#F06B4F", tx: "#2A140F", sub: "#8C6E66", ub: "#FFDCCF", cb: "#FFFFFF", btn: "#FFFFFF", nb: "#FFF6DA", nt: "#4A4135", tick: "#F06B4F", em: "#5C4039", chip: "#FBEEE8", line: "#F1D8CE" },
+    mocha:    { n: "모카",     bg: "#EDE3D9", dd: "#CDB9A4", hb: "#F6F0EA", pn: "#F2EBE3", gr: "#8B5E3C", tx: "#22170F", sub: "#7B6B5D", ub: "#E8D5C1", cb: "#FFFFFF", btn: "#FFFFFF", nb: "#FBF3DC", nt: "#4A4135", tick: "#8B5E3C", em: "#4E4034", chip: "#F1E9E0", line: "#E1D4C6" },
+    midnight: { n: "미드나잇", bg: "#141A2E", dd: "#243052", hb: "#1C2440", pn: "#1C2440", gr: "#6C8CFF", tx: "#E6E9F5", sub: "#98A0C0", ub: "#2E3D7A", cb: "#1E2742", btn: "#26305A", nb: "#232B48", nt: "#FFD98A", tick: "#8FB0FF", em: "#C5CBE3", chip: "#26305A", line: "#2C3658" }
+  };
+var DD = "";
+fetch("doodle.svg").then(function(r){return r.text()}).then(function(t){DD=t;use(cur)});
+var cur = "classic";
+function use(k){
+  cur = k; var t = THEMES[k], r = document.documentElement.style;
+  ["bg","hb","gr","tx","sub","ub","cb","nb","nt","tick","em","chip","line"].forEach(function(x){ r.setProperty("--"+x, t[x]); });
+  var dark = /^#[0-2]/.test(t.bg);
+  if (DD) r.setProperty("--dd", 'url("data:image/svg+xml,' + encodeURIComponent(DD.replace("stroke='#CDBFA3'", "stroke='" + t.dd + "'").replace("opacity='.6'", "opacity='" + (dark ? ".9" : ".6") + "'")) + '")');
+  r.colorScheme = dark ? "dark" : "light";
+  document.querySelectorAll("#pick button").forEach(function(b){ b.classList.toggle("on", b.dataset.k === k); });
+}
+var pk = document.getElementById("pick");
+Object.keys(THEMES).forEach(function(k){
+  var t = THEMES[k], b = document.createElement("button");
+  b.type = "button"; b.dataset.k = k;
+  b.innerHTML = '<i style="background:' + t.bg + '"><s style="background:' + t.ub + '"></s><u style="background:' + t.cb + '"></u></i>' + t.n;
+  b.onclick = function(){ use(k); };
+  pk.appendChild(b);
+});
+use("classic");
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab,.pane').forEach(e=>e.classList.remove('on'));t.classList.add('on');document.getElementById(t.dataset.p).classList.add('on')})</script>
 </body></html>
