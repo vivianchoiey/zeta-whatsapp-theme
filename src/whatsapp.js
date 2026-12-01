@@ -46,7 +46,7 @@
     pc.id = "wa-page";
     var P = 'html.wa-page:not(.wa-room) ';
     pc.textContent =
-      P + ',' + P + 'body{background-color:var(--wa-bg)!important;background-image:var(--wa-doodle)!important;background-size:520px 520px!important;background-attachment:fixed!important;color:var(--wa-tx)!important;}' +
+      P + ',' + P + 'body{background-color:var(--wa-bg)!important;background-image:none!important;color:var(--wa-tx)!important;}' +
       P + ':is([class*="bg-gray-main"],[class*="bg-black"],[class*="bg-[#1"]){background-color:transparent!important;}' +
       P + ':is([class*="bg-gray-sub"],[class*="bg-gray-9"],[class*="bg-gray-8"],[class*="bg-gray-7"],[class*="bg-[#2"]){background-color:var(--wa-cb)!important;}' +
       P + 'header,' + P + '[class*="sticky"][class*="top-0"]{background-color:var(--wa-hb)!important;}' +
