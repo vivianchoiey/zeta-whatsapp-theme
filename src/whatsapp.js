@@ -11,6 +11,17 @@
     ts.textContent =
       'html.wa-room iframe[src*="frame.pingpong.ai"]{position:fixed!important;inset:0!important;width:100vw!important;height:100%!important;max-width:none!important;z-index:2147480000!important;border:0!important;background:#EFEAE2!important}';
     (D.head || D.documentElement).appendChild(ts);
+    // 채팅 프레임 안은 저장소가 새로고침마다 지워져서, 고른 테마는 바깥(zeta-ai.io)에 저장해 둠
+    window.addEventListener("message", function (e) {
+      if (e.origin !== "https://frame.pingpong.ai" || !e.data || !e.data.__wa) return;
+      try {
+        if (e.data.__wa === "set") {
+          if (e.data.pick) localStorage.setItem("wa-theme-pick", e.data.pick);
+          if (e.data.last) localStorage.setItem("wa-theme-last", e.data.last);
+        }
+        e.source.postMessage({ __wa: "state", pick: localStorage.getItem("wa-theme-pick") || "classic", last: localStorage.getItem("wa-theme-last") }, "https://frame.pingpong.ai");
+      } catch (err) {}
+    });
     setInterval(function () {
       if (!ts.isConnected) (D.head || D.documentElement).appendChild(ts);
       D.documentElement.classList.toggle("wa-room", !!D.querySelector('iframe[src*="frame.pingpong.ai"]'));
@@ -103,25 +114,49 @@
     mocha:    { n: "모카",     bg: "#EDE3D9", dd: "#CDB9A4", hb: "#F6F0EA", pn: "#F2EBE3", gr: "#8B5E3C", tx: "#22170F", sub: "#7B6B5D", ub: "#E8D5C1", cb: "#FFFFFF", btn: "#FFFFFF", nb: "#FBF3DC", nt: "#4A4135", tick: "#8B5E3C", em: "#4E4034", chip: "#F1E9E0", line: "#E1D4C6" },
     midnight: { n: "미드나잇", bg: "#141A2E", dd: "#243052", hb: "#1C2440", pn: "#1C2440", gr: "#6C8CFF", tx: "#E6E9F5", sub: "#98A0C0", ub: "#2E3D7A", cb: "#1E2742", btn: "#26305A", nb: "#232B48", nt: "#FFD98A", tick: "#8FB0FF", em: "#C5CBE3", chip: "#26305A", line: "#2C3658" }
   };
-  var KEYS = Object.keys(THEMES), TKEY = "wa-theme-pick", LKEY = "wa-theme-last";
-  function picked() {
-    try { return localStorage.getItem(TKEY) || "classic"; } catch (e) { return "classic"; }
+  var KEYS = Object.keys(THEMES), PICK = "classic", LAST = null, GOT = false;
+  try { PICK = sessionStorage.getItem("wa-theme-pick") || "classic"; } catch (e) {}
+  function picked() { return PICK; }
+  function tell(msg) {
+    msg.__wa = msg.__wa || "set";
+    try { window.parent.postMessage(msg, "*"); } catch (e) {}
   }
   function resolve(p) {
     if (p !== "random") return THEMES[p] ? p : "classic";
-    var last = null;
-    try { last = sessionStorage.getItem(LKEY) || localStorage.getItem(LKEY); } catch (e) {}
-    try { var keep = sessionStorage.getItem(LKEY); if (keep && THEMES[keep]) return keep; } catch (e) {}
-    var pool = KEYS.filter(function (k) { return k !== last; });
+    var pool = KEYS.filter(function (k) { return k !== LAST; });
     var k = pool[Math.floor(Math.random() * pool.length)];
-    try { sessionStorage.setItem(LKEY, k); localStorage.setItem(LKEY, k); } catch (e) {}
+    LAST = k;
+    tell({ __wa: "set", last: k });
     return k;
   }
-  var cur = resolve(picked());
+  function choose(p) {
+    PICK = p;
+    try { sessionStorage.setItem("wa-theme-pick", p); } catch (e) {}
+    tell({ __wa: "set", pick: p });
+  }
+  var cur = "classic";
+  try { cur = sessionStorage.getItem("wa-theme-cur") || (PICK === "random" ? "classic" : resolve(PICK)); } catch (e) {}
+  if (!THEMES[cur]) cur = "classic";
+  window.addEventListener("message", function (e) {
+    if (!/(^|\.)zeta-ai\.io$/.test((e.origin || "").replace(/^https:\/\//, "")) || !e.data || e.data.__wa !== "state") return;
+    LAST = e.data.last || LAST;
+    if (GOT) return;
+    GOT = true;
+    var p = e.data.pick || "classic";
+    var had = null;
+    try { had = sessionStorage.getItem("wa-theme-cur"); } catch (err) {}
+    if (p !== PICK || !had || p === "random") {
+      PICK = p;
+      try { sessionStorage.setItem("wa-theme-pick", p); } catch (err) {}
+      applyTheme(resolve(p));
+    }
+  });
+  tell({ __wa: "get" });
   var tv = document.createElement("style");
   tv.id = "wa-theme-vars";
   function applyTheme(k) {
     cur = k;
+    try { sessionStorage.setItem("wa-theme-cur", k); } catch (e) {}
     var t = THEMES[k], css = ":root{";
     ["bg","hb","pn","gr","tx","sub","ub","cb","btn","nb","nt","tick","em","chip","line"].forEach(function (x) { css += "--wa-" + x + ":" + t[x] + ";"; });
     css += '--wa-doodle:url("data:image/svg+xml,' + encodeURIComponent(DOODLE.replace("stroke='#CDBFA3'", "stroke='" + t.dd + "'").replace("opacity='.6'", "opacity='" + (/^#[0-2]/.test(t.bg) ? ".9" : ".6") + "'")) + '");color-scheme:' + (/^#[0-2]/.test(t.bg) ? "dark" : "light") + ";}";
@@ -153,7 +188,7 @@
       var x = e.target.closest("button[data-k]");
       if (!x) return;
       var k = x.getAttribute("data-k");
-      try { localStorage.setItem(TKEY, k); sessionStorage.removeItem(LKEY); } catch (err) {}
+      choose(k);
       applyTheme(resolve(k));
       paint();
       draw();
