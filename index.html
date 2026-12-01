@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>제타 왓츠앱 테마</title>
+<meta name="description" content="제타 채팅방을 왓츠앱처럼 바꿔주는 유저스크립트">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#EFEAE2;--tx:#111b21;--sub:#667781;--gr:#25D366;--grd:#128C7E;--ub:#D9FDD3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) url(doodle.svg) 0 0/520px;color:var(--tx);font-family:Pretendard,-apple-system,sans-serif;word-break:keep-all;line-height:1.6}
+.top{background:#F0F2F5;border-bottom:1px solid #d1d7db;position:sticky;top:0;z-index:5}
+.top .in{max-width:560px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--gr);display:grid;place-items:center;color:#fff;font-size:22px;flex:none}
+.top b{display:block;font-size:17px}.top small{color:var(--sub);font-size:13px}
+.wrap{max-width:560px;margin:0 auto;padding:18px 14px 60px}
+.sys{margin:0 auto 18px;width:fit-content;max-width:92%;background:#FFF5CC;color:#54656f;font-size:13px;padding:6px 12px;border-radius:8px;text-align:center;box-shadow:0 1px .5px rgba(0,0,0,.13)}
+.b{position:relative;width:fit-content;max-width:88%;padding:9px 12px 20px;margin:6px 0;border-radius:10px;box-shadow:0 1px .5px rgba(0,0,0,.13);font-size:15.5px}
+.b.l{background:#fff;border-top-left-radius:2px}
+.b.r{background:var(--ub);margin-left:auto;border-top-right-radius:2px}
+.b .t{position:absolute;right:10px;bottom:4px;font-size:11px;color:var(--sub)}
+.b.r .t::after{content:" ✓✓";color:#53bdeb;letter-spacing:-2px}
+.b em{color:#3b4a54}
+.card{background:#fff;border-radius:12px;padding:18px;margin:16px 0;box-shadow:0 1px .5px rgba(0,0,0,.13)}
+.card h2{font-size:16px;margin:0 0 10px;color:var(--grd)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;border-radius:999px;font:700 16px Pretendard,sans-serif;text-decoration:none;background:var(--gr);color:#fff;border:0}
+.btn:active{background:var(--grd)}
+.tabs{display:flex;gap:6px;background:#F0F2F5;border-radius:999px;padding:4px;margin-bottom:14px}
+.tab{flex:1;padding:8px 0;border:0;border-radius:999px;background:transparent;font:600 14px Pretendard,sans-serif;color:var(--sub);cursor:pointer}
+.tab.on{background:#fff;color:var(--tx);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.pane{display:none}.pane.on{display:block}
+ol,ul{margin:0;padding-left:20px;font-size:15px}li{margin:6px 0}
+code{background:#F0F2F5;padding:1px 6px;border-radius:5px;font-size:13.5px}
+.note{font-size:13.5px;color:var(--sub);margin:10px 0 0}
+</style></head><body>
+<div class="top"><div class="in"><div class="av">💬</div><div><b>제타 왓츠앱 테마</b><small>유저스크립트 · 자동 업데이트</small></div></div></div>
+<div class="wrap">
+<div class="sys">🔒 제타 채팅방이 이렇게 바뀌어요</div>
+<div class="b l"><em>창밖을 보다가 고개를 돌린다.</em><br>오늘 저녁 뭐 먹을래?<span class="t">21:04</span></div>
+<div class="b r">아무거나 다 좋아<span class="t">21:05</span></div>
+<div class="sys" style="font-style:italic">내레이션은 이렇게 노란 안내 칸으로 나와요</div>
+
+<div class="card">
+<h2>뭐가 바뀌어?</h2>
+<ul>
+<li>왓츠앱 낙서 배경, 흰색·연두색 말풍선</li>
+<li>말풍선마다 보낸 시간, 내 말풍선엔 파란 읽음 표시 ✓✓</li>
+<li>내레이션은 노란 안내 칸으로, 입력창은 흰 알약 모양으로</li>
+<li>PC에서는 <b>엔터 = 바로 전송</b> (줄바꿈은 Shift+엔터)</li>
+<li>한 번 깔면 업데이트는 자동이에요</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>① 탬퍼몽키 깔기</h2>
+<div class="tabs"><button class="tab on" data-p="pc">PC</button><button class="tab" data-p="an">안드로이드</button><button class="tab" data-p="ip">아이폰</button></div>
+<div class="pane on" id="pc"><ol>
+<li>크롬·엣지에 <a href="https://www.tampermonkey.net/" target="_blank" rel="noopener">탬퍼몽키</a> 확장을 깔아요.</li>
+<li>크롬은 주소창에 <code>chrome://extensions</code> → 탬퍼몽키 <b>세부정보</b> → <b>사용자 스크립트 허용(Allow User Scripts)</b>을 켜요. 이게 꺼져 있으면 아무것도 안 바뀌어요.</li>
+</ol></div>
+<div class="pane" id="an"><ol>
+<li>파이어폭스 앱을 깔아요.</li>
+<li>파이어폭스 메뉴 → 부가 기능에서 <b>Tampermonkey</b>를 추가해요.</li>
+</ol></div>
+<div class="pane" id="ip"><ol>
+<li>앱스토어에서 <b>Userscripts</b> 앱을 깔아요.</li>
+<li>설정 → 앱 → Safari → 확장 프로그램 → Userscripts 켜고, 웹사이트 권한을 <b>허용</b>으로 해요.</li>
+</ol></div>
+</div>
+
+<div class="card">
+<h2>② 테마 설치</h2>
+<a class="btn" href="zeta-whatsapp.user.js">⬇ 왓츠앱 테마 설치</a>
+<p class="note">설치 화면이 뜨면 [설치]만 누르면 끝. 제타 채팅방을 새로고침하면 바로 적용돼요.</p>
+</div>
+
+<div class="card">
+<h2>잘 안 되면</h2>
+<ul>
+<li>제타 채팅방을 <b>새로고침</b>해 봐요.</li>
+<li>PC 크롬이면 ①의 <b>사용자 스크립트 허용</b>이 켜져 있는지 확인해요.</li>
+<li>다른 테마랑 같이 켜면 섞여 보일 수 있어요. 하나씩 켜 봐요.</li>
+<li>끄고 싶으면 탬퍼몽키에서 이 스크립트만 꺼요.</li>
+</ul>
+</div>
+</div>
+<script>document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab,.pane').forEach(e=>e.classList.remove('on'));t.classList.add('on');document.getElementById(t.dataset.p).classList.add('on')})</script>
+</body></html>
