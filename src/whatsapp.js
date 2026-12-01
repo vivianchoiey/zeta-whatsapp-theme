@@ -196,12 +196,12 @@
 
   var EXTRA =
     /* 입력창: 흰 알약 + 초록 전송 */
-    '#composer-input-box{background:#fff!important;background-color:#fff!important;border:0!important;border-radius:24px!important;box-shadow:0 1px 1px rgba(0,0,0,.08)!important;}' +
+    '[data-testid="composer-input-box"]{background:#fff!important;background-color:#fff!important;border:0!important;border-radius:24px!important;box-shadow:0 1px 1px rgba(0,0,0,.08)!important;}' +
     '[data-testid="chat-bottom-dock"] [class*="bg-linear-to-b"]{background:transparent!important;background-image:none!important;}' +
-    '#composer-input-box textarea{color:' + TX + '!important;-webkit-text-fill-color:' + TX + '!important;}' +
-    '#composer-input-box button[aria-label="Suggested replies"]{background:#F0F2F5!important;border-radius:999px!important;}' +
-    '#composer-input-box button[aria-label="Suggested replies"] *{color:#54656F!important;-webkit-text-fill-color:#54656F!important;}' +
-    '#composer-input-box button[aria-label="Insert asterisk"] *{color:#8696A0!important;-webkit-text-fill-color:#8696A0!important;}' +
+    '[data-testid="composer-input-box"] textarea{color:' + TX + '!important;-webkit-text-fill-color:' + TX + '!important;}' +
+    '[data-testid="composer-input-box"] button[aria-label="Suggested replies"]{background:#F0F2F5!important;border-radius:999px!important;}' +
+    '[data-testid="composer-input-box"] button[aria-label="Suggested replies"] *{color:#54656F!important;-webkit-text-fill-color:#54656F!important;}' +
+    '[data-testid="composer-input-box"] button[aria-label="Insert asterisk"] *{color:#8696A0!important;-webkit-text-fill-color:#8696A0!important;}' +
     /* 캐릭터 말풍선에도 시간 */
     BUB + '[data-wa-time]{position:relative!important;}' +
     /* 마지막 답변 아래 줄(스냅샷·수정·리롤) */
