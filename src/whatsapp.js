@@ -153,6 +153,7 @@
       });
       D.documentElement.classList.toggle("wa-room", room);
       D.documentElement.classList.toggle("wa-page", !room);
+      if (room) { try { var hh = D.querySelector("header"), fr = D.querySelector('iframe[src*="frame.pingpong.ai/v1/index"]'); if (hh && fr) { var el = hh; while (el.parentElement && !el.parentElement.contains(fr)) el = el.parentElement; if (el !== D.body && el.style.getPropertyValue("z-index") !== "2147480001") el.style.setProperty("z-index", "2147480001", "important"); } } catch (err) {} } /* 2026-12-08 제타 업데이트: 제목줄이 프레임 밖으로 나와서 펼친 프레임에 가려짐 → 위로 올림 */
       if (room && roomId() !== window.__waLastRoom) {
         window.__waLastRoom = roomId();
         D.querySelectorAll('iframe[src*="frame.pingpong.ai/v1/index"]').forEach(function (f) { try { f.contentWindow.postMessage(stateMsg(), "https://frame.pingpong.ai"); } catch (err) {} });
@@ -193,6 +194,25 @@
     if (dock) tag(dock, "ChatComposer");
     var edit = D.querySelector('button[aria-label="Edit message"]');
     if (edit && edit.parentElement) tag(edit.parentElement.parentElement, "LastMessageControlBar");
+    /* 메시지 수정 칸: 입력창·팝업이 아닌 textarea → 버튼(X·*·체크)까지 감싸는 상자에 표시 */
+    D.querySelectorAll("textarea").forEach(function (ta) {
+      if (ta.closest('[data-testid="composer-input-box"],[role="dialog"],#wa-pick-panel,#chat2img-codex-root')) return;
+      if (!D.querySelector('[role="log"]')) return; /* 채팅방 화면에서만 */
+      var p = ta.parentElement, k = 0;
+      while (p && k++ < 6 && p.querySelectorAll("button").length < 2) p = p.parentElement;
+      if (p && !p.hasAttribute("data-wa-edit")) p.setAttribute("data-wa-edit", "1");
+    });
+    /* 대화 삭제 화면 하단 버튼: 글자가 배경에 묻혀서 테마색 알약으로 (button이 아니어도 잡음) */
+    try {
+      var xr = D.evaluate("//text()[contains(normalize-space(.),'대화 삭제') or contains(.,'대화삭제')]", D.body, null, 7, null);
+      for (var xi = 0; xi < xr.snapshotLength; xi++) {
+        var b = xr.snapshotItem(xi).parentElement;
+        if (!b || b.closest('header,[data-wa-del],[data-sentry-component="Header"],[data-sentry-component="ChatRoomHeader"]')) continue;
+        var r = b.getBoundingClientRect();
+        if (!r.height || r.top < innerHeight * 0.6) continue; /* 화면 아래쪽 버튼만 */
+        (b.closest('button,[role="button"]') || b).setAttribute("data-wa-del", "1");
+      }
+    } catch (e) {}
   }
   var lay = D.createElement("style");
   lay.id = "wa-frame-layout";
@@ -853,7 +873,12 @@
     /* 마지막 답변 아래 줄(스냅샷·수정·리롤) */
     '[data-sentry-component="LastMessageControlBar"] button:has(.caption1){background:var(--wa-btn)!important;border:0!important;box-shadow:0 1px 1px rgba(0,0,0,.10)!important;}' +
     '[data-sentry-component="LastMessageControlBar"] button:has(.caption1) *{color:var(--wa-sub)!important;-webkit-text-fill-color:var(--wa-sub)!important;}' +
-    '[data-sentry-component="LastMessageControlBar"] button:has(.caption1) .caption1{color:' + TX + '!important;-webkit-text-fill-color:' + TX + '!important;}';
+    '[data-sentry-component="LastMessageControlBar"] button:has(.caption1) .caption1{color:' + TX + '!important;-webkit-text-fill-color:' + TX + '!important;}' +
+    /* 메시지 수정 칸: 불투명 크림 바탕 + 테마 초록 테두리 (뒤 무늬가 안 비치게) */
+    '[data-wa-edit]{background:color-mix(in srgb,var(--wa-btn) 94%,#F3E2B8)!important;background-image:none!important;border:2px solid var(--wa-gr)!important;border-radius:12px!important;}' +
+    '[data-wa-edit] textarea{background:transparent!important;color:' + TX + '!important;-webkit-text-fill-color:' + TX + '!important;}' +
+    ':is(#zeta,html) [data-wa-del]:not(#wa_x):not(#wa_y):not(#wa_z){opacity:1!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:0 28px!important;margin-left:auto!important;margin-right:auto!important;width:fit-content!important;min-width:200px!important;background:var(--wa-gr)!important;background-color:var(--wa-gr)!important;border:0!important;border-radius:999px!important;min-height:44px!important;box-shadow:0 1px 2px rgba(0,0,0,.12)!important;}' +
+    ':is(#zeta,html) [data-wa-del]:not(#wa_x):not(#wa_y):not(#wa_z),:is(#zeta,html) [data-wa-del]:not(#wa_x):not(#wa_y):not(#wa_z) *{color:#fff!important;-webkit-text-fill-color:#fff!important;}';
   var FSCSS =
     '#wa-pick-panel .wa-fsr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding:6px 6px 6px 10px;border-radius:999px;background:var(--wa-chip);font:600 13px Pretendard,sans-serif;color:var(--wa-tx);}' +
     '#wa-pick-panel .wa-tabs{display:flex;gap:4px;background:var(--wa-chip);border-radius:999px;padding:3px;margin:0 0 10px;}' +
