@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         제타 왓츠앱 테마
 // @namespace    vivianchoiey-zeta-whatsapp
-// @version      1.9.20
+// @version      1.9.21
 // @description  제타 채팅방을 왓츠앱처럼 — 테마 10종(🌿로 고르기·랜덤), 글자 크기 조절, 낙서 배경, 시간·읽음 표시, 엔터 전송, 채팅방 밖 화면도 테마
 // @match        https://zeta-ai.io/*
 // @match        https://frame.pingpong.ai/*
@@ -117,6 +117,10 @@
     pc.textContent =
       P + ',' + P + 'body{background-color:var(--wa-bg)!important;background-image:none!important;color:var(--wa-tx)!important;}' +
       'html.wa-room body,html.wa-room body *:not(iframe):not(iframe *){color:var(--wa-tx)!important;-webkit-text-fill-color:var(--wa-tx)!important;}' +
+      // 채팅방 오른쪽 위 ≡ 메뉴(서랍)·팝업은 제타가 어둡게 칠함 → 글자가 안 보여서 테마 밝은 바탕으로 칠함
+      'html.wa-room :is([role="dialog"],[role="alertdialog"]):not(iframe *),html.wa-room :is([role="dialog"],[role="alertdialog"]) :is([class~="bg-gray-sub1"],[class~="bg-gray-sub2"],[class~="bg-gray-main"]){background-color:var(--wa-btn)!important;}' +
+      'html.wa-room :is([role="dialog"],[role="alertdialog"]){border-color:rgba(0,0,0,.08)!important;}' +
+      'html.wa-room :is([role="dialog"],[role="alertdialog"]) :is([class~="border-t"],[class~="border-b"],hr){border-color:rgba(0,0,0,.08)!important;}' +
       // 겹쳐 뜨는 화면(설정집 편집 등)은 바탕이 불투명해야 뒤 화면이 안 비침 → 투명 대신 테마 바탕색으로 칠함
       P + ':is([class~="bg-gray-main"],[class~="bg-black"],[class*=" bg-[#1"],[class^="bg-[#1"],[class*=" bg-gray-main/"],[class^="bg-gray-main/"]){background-color:var(--wa-bg)!important;}' +
       P + ':is([class~="bg-black/40"],[class~="bg-black/50"],[class~="bg-black/60"],[class~="bg-black/70"],[class~="bg-black/80"],[class~="bg-black/90"]){background-color:rgba(0,0,0,.35)!important;}' +
@@ -166,10 +170,15 @@
       });
       D.documentElement.classList.toggle("wa-room", room);
       D.documentElement.classList.toggle("wa-page", !room);
-      if (room) { try { var hh = D.querySelector("header"), fr = D.querySelector('iframe[src*="frame.pingpong.ai/v1/index"]'); if (hh && fr) { var el = hh; while (el.parentElement && !el.parentElement.contains(fr)) el = el.parentElement; if (el !== D.body && el.style.getPropertyValue("z-index") !== "2147480001") el.style.setProperty("z-index", "2147480001", "important"); } } catch (err) {} } /* 2026-12-08 제타 업데이트: 제목줄이 프레임 밖으로 나와서 펼친 프레임에 가려짐 → 위로 올림 */
+      if (room) { try { var hh = D.querySelector("header"), fr = D.querySelector('iframe[src*="frame.pingpong.ai/"][src*="/index"]'); if (hh && fr) { var el = hh; while (el.parentElement && !el.parentElement.contains(fr)) el = el.parentElement; if (el !== D.body && el.style.getPropertyValue("z-index") !== "2147480001") el.style.setProperty("z-index", "2147480001", "important"); } } catch (err) {} } /* 2026-12-08 2차 업데이트(프레임 v2): ≡ 메뉴 서랍·팝업이 펼친 프레임 뒤에 깔려 안 눌림 → 열려 있는 동안만 프레임 위로 올림 */
+      if (!window.__waLiftDlg) {
+        window.__waLiftDlg = function () { try { var fr2 = D.querySelector('iframe[src*="frame.pingpong.ai/"][src*="/index"]'); if (fr2) D.querySelectorAll('[role="dialog"],[role="alertdialog"]').forEach(function (dg) { if (dg.contains(fr2)) return; var e2 = dg; while (e2.parentElement && e2.parentElement !== D.body && !e2.parentElement.contains(fr2)) e2 = e2.parentElement; if (e2.style.getPropertyValue("z-index") !== "2147480002") e2.style.setProperty("z-index", "2147480002", "important"); }); } catch (err) {} };
+        D.addEventListener("click", function () { [30, 120, 300].forEach(function (t) { setTimeout(window.__waLiftDlg, t); }); }, true);
+      }
+      if (room) window.__waLiftDlg(); /* 2026-12-08 제타 업데이트: 제목줄이 프레임 밖으로 나와서 펼친 프레임에 가려짐 → 위로 올림 */
       if (room && roomId() !== window.__waLastRoom) {
         window.__waLastRoom = roomId();
-        D.querySelectorAll('iframe[src*="frame.pingpong.ai/v1/index"]').forEach(function (f) { try { f.contentWindow.postMessage(stateMsg(), "https://frame.pingpong.ai"); } catch (err) {} });
+        D.querySelectorAll('iframe[src*="frame.pingpong.ai/"][src*="/index"]').forEach(function (f) { try { f.contentWindow.postMessage(stateMsg(), "https://frame.pingpong.ai"); } catch (err) {} });
       }
     }, 500);
     return;
