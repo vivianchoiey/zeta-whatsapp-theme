@@ -1020,6 +1020,8 @@
     return null;
   }
   function fiberTime(b) {
+    /* 2026-12-08 제타 업데이트: 말풍선 시간은 위쪽 컴포넌트의 message.messageTime에 있음 */
+    try { var k0 = Object.keys(b).find(function (x) { return x.indexOf("__reactFiber$") === 0; }), f0 = k0 && b[k0]; for (var i0 = 0; i0 < 60 && f0; i0++) { var p0 = f0.memoizedProps, mt = p0 && p0.message && p0.message.messageTime; if (mt) { var d0 = new Date(mt); if (!isNaN(d0)) return d0; } f0 = f0.return; } } catch (e0) {}
     var k = Object.keys(b).find(function (x) {
       return (
         x.indexOf("__reactFiber$") === 0 ||
