@@ -107,6 +107,12 @@
       // 채팅방 오른쪽 위 ≡ 메뉴(서랍)·팝업은 제타가 어둡게 칠함 → 글자가 안 보여서 테마 밝은 바탕으로 칠함
       'html.wa-room :is([role="dialog"],[role="alertdialog"]):not(iframe *),html.wa-room :is([role="dialog"],[role="alertdialog"]) :is([class~="bg-gray-sub1"],[class~="bg-gray-sub2"],[class~="bg-gray-main"]){background-color:var(--wa-btn)!important;}' +
       'html.wa-room :is([role="dialog"],[role="alertdialog"]){border-color:rgba(0,0,0,.08)!important;}' +
+      // 대화 프로필 편집 등: 입력칸이 누르면 까맣게 변하고, 보라 버튼 글자가 진하게 칠해져 안 보이던 것
+      'html.wa-room :is(textarea,input:not([type]),input[type="text"],input[type="search"]):not(#wa_x):not(#wa_y),html.wa-room :is(textarea,input:not([type]),input[type="text"],input[type="search"]):not(#wa_x):not(#wa_y):focus{background-color:var(--wa-btn)!important;background-image:none!important;border-color:rgba(0,0,0,.15)!important;}' +
+      'html.wa-room :is(textarea,input)::placeholder{color:rgba(0,0,0,.4)!important;-webkit-text-fill-color:rgba(0,0,0,.4)!important;}' +
+      'html.wa-room button[class*="bg-primary"]:not(:disabled):not(#wa_x),html.wa-room button[class*="bg-primary"]:not(:disabled):not(#wa_x) *{color:#fff!important;-webkit-text-fill-color:#fff!important;}' +
+      'html.wa-room button[class*="bg-primary"]:disabled:not(#wa_x){background-color:rgba(0,0,0,.08)!important;}' +
+      'html.wa-room button[class*="bg-primary"]:disabled:not(#wa_x),html.wa-room button[class*="bg-primary"]:disabled:not(#wa_x) *{color:rgba(0,0,0,.35)!important;-webkit-text-fill-color:rgba(0,0,0,.35)!important;}' +
       'html.wa-room :is([role="dialog"],[role="alertdialog"]) :is([class~="border-t"],[class~="border-b"],hr){border-color:rgba(0,0,0,.08)!important;}' +
       // 겹쳐 뜨는 화면(설정집 편집 등)은 바탕이 불투명해야 뒤 화면이 안 비침 → 투명 대신 테마 바탕색으로 칠함
       P + ':is([class~="bg-gray-main"],[class~="bg-black"],[class*=" bg-[#1"],[class^="bg-[#1"],[class*=" bg-gray-main/"],[class^="bg-gray-main/"]){background-color:var(--wa-bg)!important;}' +
