@@ -1533,6 +1533,7 @@
   var check = function (e) {
     if (!e || e.nodeType !== 1 || SKIP.test(e.tagName.toUpperCase()) || e.hasAttribute("data-wa-lit")) return;
     if (e.id && /^(wa-|sg-|zeta-visible|c2i|zfc)/.test(e.id)) return;
+    if (e.closest('[class*="group/item"]')) return; /* 플롯 카드는 테마가 따로 어둡게 칠함 */
     var cs = getComputedStyle(e), b = rgb(cs.backgroundColor);
     if (!b || b.a < 0.6) return;
     var t = rgb(cs.color); if (!t) return;
@@ -1543,7 +1544,7 @@
   };
   /* 글자만 따로 진하게 칠해져서 어두운 칸 위에서 안 보이는 경우(대화 프로필 고르기 카드 등): 바로 뒤 바탕색에 맞춰 흰 글씨/진한 글씨로 */
   var leaf = function (e) {
-    if (!e || e.nodeType !== 1 || SKIP.test(e.tagName.toUpperCase()) || e.hasAttribute("data-wa-lit-t") || e.closest("[data-wa-lit]")) return;
+    if (!e || e.nodeType !== 1 || SKIP.test(e.tagName.toUpperCase()) || e.hasAttribute("data-wa-lit-t") || e.closest('[data-wa-lit],[class*="group/item"]')) return;
     var own = false; for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.nodeValue.trim()) { own = true; break; }
     if (!own) return;
     var t = rgb(getComputedStyle(e).color); if (!t) return;
