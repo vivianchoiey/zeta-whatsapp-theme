@@ -1556,3 +1556,6 @@
   };
   start();
 })();
+
+/* 2026-12-08: 아이폰 사파리에서 입력창을 누르면 키보드가 대화 입력창을 가리던 것 → 펼친 채팅 프레임 높이를 실제 보이는 화면(키보드 위)에 맞춤 */
+(function(){if(location.hostname==='frame.pingpong.ai'||window.__zfcVV)return;window.__zfcVV=1;var vv=window.visualViewport;if(!vv)return;var R=document.documentElement;var up=function(){if(vv.scale>1.01)return;R.style.setProperty('--zfc-vvh',Math.round(vv.height)+'px');R.style.setProperty('--zfc-vvt',Math.round(vv.offsetTop)+'px');};vv.addEventListener('resize',up);vv.addEventListener('scroll',up);window.addEventListener('orientationchange',function(){setTimeout(up,300);});up();var s=document.createElement('style');s.id='zfc-vv';s.textContent=':is(html.wa-room,html.zfc-room) body iframe[src*="frame.pingpong.ai/"][src*="/index"]:not(#zfc_x){top:var(--zfc-vvt,0px)!important;bottom:auto!important;height:var(--zfc-vvh,100%)!important;}';var add=function(){if(!s.isConnected)(document.head||R).appendChild(s);};add();setInterval(add,2000);})();
