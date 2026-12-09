@@ -39,6 +39,17 @@ code{background:var(--chip);padding:1px 6px;border-radius:5px;font-size:13.5px}
 .pick button.on i{box-shadow:0 0 0 2.5px var(--gr)}.pick button.on{color:var(--tx);font-weight:700}
 .top b{color:var(--tx)}.card li,.card p{color:var(--tx)}.note{color:var(--sub)!important}
 a{color:var(--gr)}
+
+.upg-wait{background:color-mix(in srgb,var(--gr) 12%,transparent);border-radius:10px;padding:10px 12px;font-size:14px}
+.upg-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.upg-steps p{margin:6px 0 0;font-size:12.5px}
+.upg-pic{background:rgba(0,0,0,.05);border-radius:10px;height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.upg-pic small{font-size:11px;opacity:.7}
+.upg-btn{background:var(--gr);color:#fff;font-size:12px;border-radius:99px;padding:6px 10px}
+.upg-tm{background:#333;color:#fff;font-size:12px;border-radius:6px;padding:5px 10px}
+.upg-ref{font-size:32px;color:var(--gr);line-height:1}
+.upg-ok{border-top:1px dashed rgba(0,0,0,.15);margin-top:14px;padding-top:12px;font-size:13.5px}
+.upg-ok small{opacity:.7}
 </style></head><body>
 <div class="top"><div class="in"><div class="av">💬</div><div><b>제타 왓츠앱 테마</b><small>유저스크립트 · 자동 업데이트 · v1.9.30 (12/09)</small></div></div></div>
 <div class="wrap">
@@ -98,6 +109,19 @@ a{color:var(--gr)}
 <li>메시지 수정 칸·대화 삭제 버튼도 테마색으로 또렷하게</li>
 <li>한 번 깔면 업데이트는 자동이에요</li>
 </ul>
+</div>
+
+<div class="card upg">
+<h2>🔄 업데이트 받는 법</h2>
+<p style="margin:0 0 12px">지우고 다시 깔 필요 없어요. 설정한 색·글자 크기도 그대로예요.</p>
+<div class="upg-wait">⏰ 기다리면 탬퍼몽키가 알아서 받아요. 그다음 제타만 새로고침.</div>
+<p style="margin:14px 0 8px;font-weight:700">지금 바로 받고 싶으면</p>
+<div class="upg-steps">
+<div><div class="upg-pic"><span class="upg-btn">⬇ 테마 설치</span></div><p>① 위 설치 버튼<br>한 번 더</p></div>
+<div><div class="upg-pic"><small>탬퍼몽키 창</small><span class="upg-tm">업데이트</span></div><p>② [업데이트]<br>누르기</p></div>
+<div><div class="upg-pic"><span class="upg-ref">↻</span></div><p>③ 제타 탭<br>새로고침</p></div>
+</div>
+<div class="upg-ok">✅ 최신인지 확인: 탬퍼몽키 대시보드에 적힌 버전이 이 사이트 맨 위 버전(<b>v1.9.30</b>)이랑 같으면 끝<br><small>버튼이 [설치]로만 뜨면 아직 안 깐 거예요. 그냥 [설치] 누르면 돼요</small></div>
 </div>
 
 <div class="card">
