@@ -41,6 +41,29 @@ a{color:var(--gr)}
 </style></head><body>
 <div class="top"><div class="in"><div class="av">💬</div><div><b>제타 왓츠앱 테마</b><small>유저스크립트 · 자동 업데이트 · v1.9.30 (12/09)</small></div></div></div>
 <div class="wrap">
+<div class="card">
+<h2>① 탬퍼몽키 깔기</h2>
+<div class="tabs"><button class="tab on" data-p="pc">PC</button><button class="tab" data-p="an">안드로이드</button><button class="tab" data-p="ip">아이폰</button></div>
+<div class="pane on" id="pc"><ol>
+<li>크롬·엣지에 <a href="https://www.tampermonkey.net/" target="_blank" rel="noopener">탬퍼몽키</a> 확장을 깔아요.</li>
+<li>크롬은 주소창에 <code>chrome://extensions</code> → 탬퍼몽키 <b>세부정보</b> → <b>사용자 스크립트 허용(Allow User Scripts)</b>을 켜요. 이게 꺼져 있으면 아무것도 안 바뀌어요.</li>
+</ol></div>
+<div class="pane" id="an"><ol>
+<li>파이어폭스 앱을 깔아요.</li>
+<li>파이어폭스 메뉴 → 부가 기능에서 <b>Tampermonkey</b>를 추가해요.</li>
+</ol></div>
+<div class="pane" id="ip"><ol>
+<li>앱스토어에서 <b>Userscripts</b> 앱을 깔아요.</li>
+<li>설정 → 앱 → Safari → 확장 프로그램 → Userscripts 켜고, 웹사이트 권한을 <b>허용</b>으로 해요.</li>
+</ol></div>
+</div>
+
+<div class="card">
+<h2>② 테마 설치</h2>
+<a class="btn" href="zeta-whatsapp.user.js">⬇ 왓츠앱 테마 설치</a>
+<p class="note">설치 화면이 뜨면 [설치]만 누르면 끝. 제타 채팅방을 새로고침하면 바로 적용돼요.</p>
+</div>
+
 <div class="sys">🔒 제타 채팅방이 이렇게 바뀌어요</div>
 <div class="b l"><em>창밖을 보다가 고개를 돌린다.</em><br>오늘 저녁 뭐 먹을래?<span class="t">21:04</span></div>
 <div class="b r">아무거나 다 좋아<span class="t">21:05</span></div>
@@ -53,7 +76,7 @@ a{color:var(--gr)}
 <li>말풍선 속 <b>*지문*</b> 글씨가 하얗게 나오던 것 되돌렸어요</li>
 <li><b>프로필 고르기 카드</b> 이름 글씨가 안 보이던 것 고쳤어요</li>
 </ul>
-<p class="note">이미 깔았으면 탬퍼몽키가 알아서 업데이트를 받아요. 바로 받고 싶으면 아래 설치 버튼을 한 번 더 누르고 제타를 새로고침하세요</p>
+<p class="note">이미 깔았으면 탬퍼몽키가 알아서 업데이트를 받아요. 바로 받고 싶으면 위 설치 버튼을 한 번 더 누르고 제타를 새로고침하세요</p>
 </div>
 
 <div class="card">
@@ -65,7 +88,7 @@ a{color:var(--gr)}
 <li><b>메시지 수정 칸</b>이 화면 가로 끝까지 늘어나던 것 고쳤어요 (줄 정리 툴이랑 같이 써도 괜찮아요)</li>
 <li>아이폰·아이패드: 입력창을 누르면 <b>키보드가 입력창을 가리던 것</b>, 🌿 창 <b>윗부분(탭)이 잘리던 것</b> 고쳤어요</li>
 </ul>
-<p class="note">이미 깔았으면 탬퍼몽키가 알아서 업데이트를 받아요. 바로 받고 싶으면 아래 설치 버튼을 한 번 더 누르고 제타를 새로고침하세요</p>
+<p class="note">이미 깔았으면 탬퍼몽키가 알아서 업데이트를 받아요. 바로 받고 싶으면 위 설치 버튼을 한 번 더 누르고 제타를 새로고침하세요</p>
 </div>
 
 <div class="card">
@@ -75,7 +98,7 @@ a{color:var(--gr)}
 <li><b>말풍선 시간이 틀리게 나오던 것</b> 고쳤어요 — 다시 진짜 보낸 시간으로 나와요</li>
 <li>메시지 <b>수정 칸</b>이 배경 무늬에 묻혀 안 보이던 것, <b>대화 삭제 버튼</b> 글씨가 안 보이던 것도 테마색으로 또렷하게 바꿨어요</li>
 </ul>
-<p class="note">이미 깔았으면 제타를 새로고침하면 바로 적용돼요 (탬퍼몽키가 자동으로 업데이트를 받아요. 바로 받고 싶으면 아래 설치 버튼을 한 번 더 눌러도 돼요)</p>
+<p class="note">이미 깔았으면 제타를 새로고침하면 바로 적용돼요 (탬퍼몽키가 자동으로 업데이트를 받아요. 바로 받고 싶으면 위 설치 버튼을 한 번 더 눌러도 돼요)</p>
 </div>
 
 <div class="card">
@@ -106,29 +129,6 @@ a{color:var(--gr)}
 <li>메시지 수정 칸·대화 삭제 버튼도 테마색으로 또렷하게</li>
 <li>한 번 깔면 업데이트는 자동이에요</li>
 </ul>
-</div>
-
-<div class="card">
-<h2>① 탬퍼몽키 깔기</h2>
-<div class="tabs"><button class="tab on" data-p="pc">PC</button><button class="tab" data-p="an">안드로이드</button><button class="tab" data-p="ip">아이폰</button></div>
-<div class="pane on" id="pc"><ol>
-<li>크롬·엣지에 <a href="https://www.tampermonkey.net/" target="_blank" rel="noopener">탬퍼몽키</a> 확장을 깔아요.</li>
-<li>크롬은 주소창에 <code>chrome://extensions</code> → 탬퍼몽키 <b>세부정보</b> → <b>사용자 스크립트 허용(Allow User Scripts)</b>을 켜요. 이게 꺼져 있으면 아무것도 안 바뀌어요.</li>
-</ol></div>
-<div class="pane" id="an"><ol>
-<li>파이어폭스 앱을 깔아요.</li>
-<li>파이어폭스 메뉴 → 부가 기능에서 <b>Tampermonkey</b>를 추가해요.</li>
-</ol></div>
-<div class="pane" id="ip"><ol>
-<li>앱스토어에서 <b>Userscripts</b> 앱을 깔아요.</li>
-<li>설정 → 앱 → Safari → 확장 프로그램 → Userscripts 켜고, 웹사이트 권한을 <b>허용</b>으로 해요.</li>
-</ol></div>
-</div>
-
-<div class="card">
-<h2>② 테마 설치</h2>
-<a class="btn" href="zeta-whatsapp.user.js">⬇ 왓츠앱 테마 설치</a>
-<p class="note">설치 화면이 뜨면 [설치]만 누르면 끝. 제타 채팅방을 새로고침하면 바로 적용돼요.</p>
 </div>
 
 <div class="card">
