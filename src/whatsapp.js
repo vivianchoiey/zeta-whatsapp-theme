@@ -227,11 +227,11 @@
     D.querySelectorAll("header").forEach(function (h) { tag(h, "Header"); });
     D.querySelectorAll(".message-context-menu-trigger").forEach(function (b) {
       var c = String(b.className);
-      if (/bg-bubble-user|bg-gray-sub1/.test(c)) {
+      if (/bg-bubble-user|bg-gray-sub1|bg-gray-sub3|bg-white(\s|$)|bg-\[rgba\(62,62,65|bg-\[#DED6FF\]/.test(c)) { /* 제타 말풍선 테마(기본·오레오·타로)마다 색 클래스가 다름 */
         tag(b, "ChatBubbleContainer");
         var row = up(b, 3);
         if (row) {
-          tag(row, /self-end|bg-bubble-user/.test(c) ? "RightTextContent" : "LeftTextContent");
+          tag(row, /self-end|bg-bubble-user|bg-gray-sub3|bg-\[rgba\(62,62,65|bg-\[#DED6FF\]/.test(c) ? "RightTextContent" : "LeftTextContent");
           tag(row.parentElement, "BodyView");
         }
       } else if (/bg-gray-main/.test(c) && /rounded-12/.test(c)) {
@@ -296,7 +296,7 @@
     '[data-sentry-component="Header"],[data-sentry-component="ChatRoomHeader"],[data-sentry-source-file="ChatRoomHeader.tsx"]';
   var BUB = '[data-sentry-component="ChatBubbleContainer"]';
   var UBS =
-    BUB + ':is([class*="bg-bubble-user"],.self-end[class*="rounded-l-xl"])';
+    BUB + ':is([class*="bg-bubble-user"],[class*="bg-gray-sub3"],[class*="rgba(62,62,65"],[class*="#DED6FF"],.self-end[class*="rounded-l-xl"])';
   var CBS =
     BUB +
     ':is([class*="bg-gray-sub1"],.self-start[class*="bg-white"],.self-start[class*="bg-gray"])';
