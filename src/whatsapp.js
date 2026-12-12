@@ -1172,7 +1172,8 @@
       if (st.getAttribute("data-t") !== t) st.setAttribute("data-t", t);
       var me = false; try { me = b.matches(UBS); } catch (e) {}
       var sv = st.querySelector("svg");
-      if (me && !sv) st.insertAdjacentHTML("beforeend", "<svg viewBox='0 0 16 11' aria-hidden='true'><path d='M1 6.2l2.6 2.6L9.2 2.6' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/><path d='M6.6 8.4l.6.4L12.8 2.6' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+      if (sv && !sv.hasAttribute("data-c")) { sv.remove(); sv = null; }
+      if (me && !sv) st.insertAdjacentHTML("beforeend", "<svg data-c='1' viewBox='0 0 16 11' aria-hidden='true'><path d='M1 6.2l2.6 2.6L9.2 2.6' fill='none' stroke='#53BDEB' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/><path d='M6.6 8.4l.6.4L12.8 2.6' fill='none' stroke='#53BDEB' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>");
       if (!me && sv) sv.remove();
     });
     if (dirty) {
