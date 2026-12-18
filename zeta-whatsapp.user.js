@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         제타 왓츠앱 테마
 // @namespace    vivianchoiey-zeta-whatsapp
-// @version      1.9.44
+// @version      1.9.45
 // @description  제타 채팅방을 왓츠앱처럼 — 테마 10종(🌿로 고르기·랜덤), 글자 크기 조절, 낙서 배경, 시간·읽음 표시, 엔터 전송, 채팅방 밖 화면도 테마
 // @match        https://zeta-ai.io/*
 // @match        https://frame.pingpong.ai/*
@@ -872,7 +872,7 @@
     TX +
     "!important;-webkit-text-fill-color:" +
     TX +
-    '!important;letter-spacing:-0.3px!important;}[data-sentry-component="Header"] h1,[data-sentry-component="Header"] p,[data-sentry-component="Header"] span{font-weight:700!important;}[data-wa-avatar]{display:none!important;}[data-wa-avatar-img]{position:absolute!important;transform:none!important;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;border-radius:50%!important;object-fit:cover!important;display:block!important;z-index:20!important;box-shadow:0 1px 4px rgba(0,0,0,.14)!important;pointer-events:none!important;}[data-wa-avatar-name]{display:inline-block!important;margin-left:0!important;padding-left:0!important;position:relative!important;z-index:21!important;}[data-sentry-component="Header"] button,[data-sentry-component="ChatRoomHeader"] button,[data-sentry-component="Header"] a,[data-sentry-component="ChatRoomHeader"] a{background:transparent!important;background-color:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;}[data-wa-back]{visibility:visible!important;opacity:1!important;pointer-events:auto!important;position:relative!important;z-index:30!important;background:transparent!important;background-color:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;}[data-wa-ib]{background:var(--wa-btn)!important;background-color:var(--wa-btn)!important;border-radius:999px!important;box-shadow:0 1px 4px rgba(0,0,0,.12)!important;}[data-testid="chat-header-model"]{background:var(--wa-btn)!important;background-color:var(--wa-btn)!important;border:0!important;border-radius:999px!important;box-shadow:0 1px 4px rgba(0,0,0,.12)!important;}[data-testid="chat-header-model"] *{background:transparent!important;}[data-testid="chat-header-model"] img{filter:brightness(0)!important;}[data-testid="chat-header-model"] svg [fill]:not([fill="none"]){fill:' +
+    '!important;letter-spacing:-0.3px!important;}[data-sentry-component="Header"] h1,[data-sentry-component="Header"] p,[data-sentry-component="Header"] span{font-weight:700!important;}[data-wa-avatar]{display:none!important;}[data-wa-avatar-img]{position:absolute!important;transform:none!important;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;border-radius:50%!important;object-fit:cover!important;display:block!important;z-index:20!important;box-shadow:0 1px 4px rgba(0,0,0,.14)!important;pointer-events:none!important;}[data-wa-avatar-name]{display:inline-block!important;margin-left:0!important;padding-left:0!important;position:relative!important;z-index:21!important;}[data-sentry-component="Header"] button,[data-sentry-component="ChatRoomHeader"] button,[data-sentry-component="Header"] a,[data-sentry-component="ChatRoomHeader"] a{background:transparent!important;background-color:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;}[data-wa-back]{visibility:visible!important;opacity:1!important;pointer-events:auto!important;position:relative!important;z-index:30!important;background:transparent!important;background-color:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;}[data-wa-ib]{background:var(--wa-btn)!important;background-color:var(--wa-btn)!important;border-radius:999px!important;box-shadow:0 1px 4px rgba(0,0,0,.12)!important;}[data-testid="chat-header-model"]{background:var(--wa-btn)!important;background-color:var(--wa-btn)!important;border:0!important;border-radius:999px!important;box-shadow:0 1px 4px rgba(0,0,0,.12)!important;}[data-testid="chat-header-model"] *{background:transparent!important;}[data-testid="chat-header-model"] img{filter:brightness(0)!important;}[data-testid="message-phone-model"]{background:var(--wa-btn)!important;background-color:var(--wa-btn)!important;border:0!important;border-radius:999px!important;box-shadow:0 1px 4px rgba(0,0,0,.12)!important;}[data-testid="message-phone-model"] *{background:transparent!important;}[data-testid="message-phone-model"] img{filter:brightness(0)!important;}[data-testid="chat-header-model"] svg [fill]:not([fill="none"]){fill:' +
     TX +
     '!important;}[data-testid="chat-header-model"] svg [stroke]:not([stroke="none"]){stroke:' +
     TX +
@@ -1021,12 +1021,23 @@
     '[data-testid="bottom-panel-slot"] .swiper-slide>div{gap:10px!important;}' +
     /* 채팅방 안 메뉴·창(오른쪽 메뉴 등): 테마 색 + 읽히는 글씨 */
     '[role="dialog"]{background-color:var(--wa-cb)!important;border-color:var(--wa-line)!important;}' +
+    /* + 플러그인 창: 안쪽 칸만 흰색으로 떠 보이던 것 → 창 색과 같게 */
+    '[data-testid="log-bottom-sheet-wide-body"] [role="dialog"]{background:transparent!important;background-color:transparent!important;}' +
     '[role="dialog"] :is([class*="bg-gray-sub"],[class*="bg-gray-main"],[class*="bg-gray-9"],[class*="bg-gray-8"],[class*="bg-black"]){background-color:var(--wa-pn)!important;}' +
     '[role="dialog"] [class*="bg-white/"]:not([class*=":bg-white/"]):not(.pointer-events-none){background-color:var(--wa-chip)!important;}' +
     '[role="dialog"] :is([class*="text-white"],h1,h2,h3,p,span,div){color:' + TX + '!important;-webkit-text-fill-color:' + TX + '!important;}' +
     '[role="dialog"] :is([class*="text-white/"],[class*="text-gray"]){color:var(--wa-sub)!important;-webkit-text-fill-color:var(--wa-sub)!important;}' +
     '[role="dialog"] :is([class*="border-white"],[class*="border-gray"]){border-color:var(--wa-line)!important;}' +
-    '[role="dialog"] :is(input,textarea){background-color:var(--wa-btn)!important;color:' + TX + '!important;-webkit-text-fill-color:' + TX + '!important;}';
+    '[role="dialog"] :is(input,textarea){background-color:var(--wa-btn)!important;color:' + TX + '!important;-webkit-text-fill-color:' + TX + '!important;}' +
+    /* 2026-12-19: 글자가 버튼 바로 안에 든 회색 버튼(취소·프로필 고르기 등) — 배경만 밝게 바뀌고 글자는 흰색 그대로라 안 보이던 것 */
+    'button:is([class~="bg-gray-700"],[class~="bg-gray-800"],[class~="bg-gray-900"],[class~="bg-black"]):not([data-testid="chat-send-button"]):not([data-testid="chat-header-model"]):not([data-wa-del]):not(#wa_x){color:' + TX + '!important;-webkit-text-fill-color:' + TX + '!important;}' +
+    /* 주 버튼(보내기·이 프로필로 시작 등): 테마 강조색 + 흰 글씨 */
+    'button:is([class~="bg-primary-300"],[class~="bg-primary-400"],[class~="bg-primary-500"]):not(:disabled):not([data-testid="chat-send-button"]):not([data-wa-del]):not(#wa_x):not(#wa_y){background:var(--wa-gr)!important;background-color:var(--wa-gr)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:0!important;}' +
+    'button:is([class~="bg-primary-300"],[class~="bg-primary-400"],[class~="bg-primary-500"]):not(:disabled):not([data-testid="chat-send-button"]):not([data-wa-del]):not(#wa_x):not(#wa_y) *{color:#fff!important;-webkit-text-fill-color:#fff!important;}' +
+    /* 확인 창(피스 사용 확인 등): 어두운 창에 어두운 제목이던 것 → 테마 색 창 */
+    'div[class*="bg-black/"]>div[class~="bg-gray-main"][class*="rounded-xl"]:not(#wa_x){background:var(--wa-cb)!important;background-color:var(--wa-cb)!important;border-color:var(--wa-line)!important;}' +
+    'div[class*="bg-black/"]>div[class~="bg-gray-main"][class*="rounded-xl"] :is(span,p,h1,h2,h3,div):not(button):not(button *):not(#wa_x){color:' + TX + '!important;-webkit-text-fill-color:' + TX + '!important;}' +
+    'div[class*="bg-black/"]>div[class~="bg-gray-main"][class*="rounded-xl"] :is(p,span)[class*="text-gray"]:not(button *):not(#wa_x){color:var(--wa-sub)!important;-webkit-text-fill-color:var(--wa-sub)!important;}';
   /* '>'로 친 인용 대사 옆 작대기: 원래 반투명 흰색이라 밝은 테마에선 안 보였음 → 테마 회색으로 */
   var QUOTE =
     'blockquote{border-left:3px solid var(--wa-sub)!important;border-left-color:var(--wa-sub)!important;padding-left:10px!important;margin-left:0!important;}' +
@@ -1034,12 +1045,14 @@
   s.textContent += EXTRA + PICKCSS + MORE + FSCSS + QUOTE;
   document.head.appendChild(s);
   function mark(el, c) {
+    if (el.closest && el.closest('[data-testid="phone-peek-panel"]')) return;
     el.style.setProperty("background", c, "important");
     el.style.setProperty("background-color", c, "important");
     el.style.setProperty("background-image", "none", "important");
     el.setAttribute("data-wa-paint", "1");
   }
   function hide(el) {
+    if (el.closest && el.closest('[data-testid="phone-peek-panel"]')) return;
     el.style.setProperty("display", "none", "important");
     el.setAttribute("data-wa-hide", "1");
   }
@@ -1677,3 +1690,67 @@
 
 /* 2026-12-08: 아이폰 사파리에서 입력창을 누르면 키보드가 대화 입력창을 가리던 것 → 펼친 채팅 프레임 높이를 실제 보이는 화면(키보드 위)에 맞춤 */
 (function(){if(location.hostname==='frame.pingpong.ai'||window.__zfcVV)return;window.__zfcVV=1;var vv=window.visualViewport;if(!vv)return;var R=document.documentElement;var up=function(){if(vv.scale>1.01)return;R.style.setProperty('--zfc-vvh',Math.round(vv.height)+'px');R.style.setProperty('--zfc-vvt',Math.round(vv.offsetTop)+'px');};vv.addEventListener('resize',up);vv.addEventListener('scroll',up);window.addEventListener('orientationchange',function(){setTimeout(up,300);});up();var s=document.createElement('style');s.id='zfc-vv';s.textContent=':is(html.wa-room,html.zfc-room) body iframe[src*="frame.pingpong.ai/"][src*="/index"]:not(#zfc_x){top:var(--zfc-vvt,0px)!important;bottom:auto!important;height:var(--zfc-vvh,100%)!important;}';var add=function(){if(!s.isConnected)(document.head||R).appendChild(s);};add();setInterval(add,2000);})();
+
+/* 2026-12-19: 플러그인 '휴대폰 몰래 보기' — 폰 고르는 화면은 테마 색으로, 폰 화면 안(잠금·홈·앱)은 제타 원래 디자인 그대로.
+   폰 화면은 자체 배경·글자색을 쓰는데 테마 규칙이 글자색만 덮어써서 어두운 배경에 어두운 글씨가 됐음 → 테마 규칙에서 폰 창을 통째로 빼고, 고르는 화면만 따로 칠함 */
+(function () {
+  if (location.hostname !== "frame.pingpong.ai" || window.__waPP) return;
+  window.__waPP = 1;
+  var D = document, X = '[data-testid="phone-peek-panel"]', SEL = '[data-testid="phone-peek-select"]', NOT = ":not(" + X + "," + X + " *)";
+  function fix(sel) {
+    var parts = [], cur = "", depth = 0, q = "", pe = -1, i, ch;
+    function push() {
+      var p = cur, k = pe;
+      if (p.trim() && p.indexOf("phone-peek-panel") < 0) p = k >= 0 ? p.slice(0, k) + NOT + p.slice(k) : p.replace(/\s+$/, "") + NOT;
+      parts.push(p); cur = ""; pe = -1;
+    }
+    for (i = 0; i < sel.length; i++) {
+      ch = sel[i];
+      if (q) { if (ch === "\\") { cur += ch + (sel[i + 1] || ""); i++; continue; } if (ch === q) q = ""; cur += ch; continue; }
+      if (ch === '"' || ch === "'") { q = ch; cur += ch; continue; }
+      if (ch === "\\") { cur += ch + (sel[i + 1] || ""); i++; continue; }
+      if (ch === "(" || ch === "[") depth++;
+      else if (ch === ")" || ch === "]") depth--;
+      else if (ch === "," && depth === 0) { push(); continue; }
+      else if (ch === ":" && sel[i + 1] === ":" && depth === 0 && pe < 0) pe = cur.length;
+      cur += ch;
+    }
+    push();
+    return parts.join(",");
+  }
+  function walk(rules) {
+    for (var i = 0; i < rules.length; i++) {
+      var r = rules[i];
+      try {
+        if (r.type === 1) { var n = fix(r.selectorText); if (n !== r.selectorText) r.selectorText = n; }
+        else if (r.type !== 7 && r.cssRules) walk(r.cssRules);
+      } catch (e) {}
+    }
+  }
+  function scope() {
+    var ss = D.querySelectorAll("style");
+    for (var i = 0; i < ss.length; i++) {
+      var el = ss[i], sh = el.sheet;
+      if (!sh || sh.__waPP) continue;
+      sh.__waPP = 1;
+      if (el.id === "wa-pp") continue;
+      if (!/^wa/.test(el.id) && !/--wa-|data-wa|wa-room|#wa_/.test(el.textContent || "")) continue;
+      try { walk(sh.cssRules); } catch (e) {}
+    }
+  }
+  var st = D.createElement("style");
+  st.id = "wa-pp";
+  st.textContent =
+    X + "{-webkit-text-fill-color:currentcolor;}" +
+    SEL + "{background-color:var(--wa-bg)!important;background-image:var(--wa-doodle)!important;background-size:520px 520px!important;background-position:0 0!important;background-repeat:repeat!important;}" +
+    SEL + ">h3{color:var(--wa-tx)!important;}" +
+    SEL + ' button:not([data-testid]) span[class*="line-clamp"]{color:var(--wa-sub)!important;}' +
+    SEL + ' button:not([data-testid]) span[class*="line-clamp"][class~="text-white"]{color:var(--wa-tx)!important;}' +
+    SEL + ' span[class*="shadow-[0_0_0_2px"]{box-shadow:0 0 0 2px var(--wa-bg),0 0 0 4px var(--wa-gr)!important;}' +
+    X + ":has(" + SEL + ') div[class*="pointer-events-none"] button{background:var(--wa-btn)!important;color:var(--wa-tx)!important;box-shadow:0 1px 4px rgba(0,0,0,.14)!important;}';
+  (D.head || D.documentElement).appendChild(st);
+  scope();
+  try { new MutationObserver(scope).observe(D.head || D.documentElement, { childList: true, subtree: true, characterData: true }); } catch (e) {}
+  setInterval(scope, 1500);
+})();
+
