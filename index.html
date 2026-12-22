@@ -57,7 +57,7 @@ a{color:var(--gr)}
 .b.td i{display:block;width:7px;height:7px;border-radius:50%;background:var(--sub);animation:tdB 1.2s infinite ease-in-out}.b.td i:nth-child(2){animation-delay:.15s}.b.td i:nth-child(3){animation-delay:.3s}
 @keyframes tdB{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}
 </style></head><body>
-<div class="top"><div class="in"><div class="av">💬</div><div><b>제타 왓츠앱 테마</b><small>유저스크립트 · 자동 업데이트 · v1.9.55 (12/22)</small></div></div></div>
+<div class="top"><div class="in"><div class="av">💬</div><div><b>제타 왓츠앱 테마</b><small>유저스크립트 · 자동 업데이트 · v1.9.56 (12/22)</small></div></div></div>
 <div class="wrap">
 <div class="card">
 <h2>① 탬퍼몽키 깔기</h2>
@@ -133,7 +133,7 @@ a{color:var(--gr)}
 <div class="b r">오늘 몇 시에 끝나?<span class="t">18:42</span></div>
 <div class="b l" id="tdA" hidden></div>
 <div class="b l td" id="tdB"><i></i><i></i><i></i></div>
-<p class="note" style="text-align:center;margin:8px 0 0">점을 <b>꾹 누르고 있으면</b> 그동안만 쓰는 중인 글이 보여요. 여기서 눌러봐요</p>
+<p class="note" style="text-align:center;margin:8px 0 0">점을 <b>톡 누르면</b> 쓰는 중인 글이 보이고, <b>다시 누르면</b> 점으로 돌아가요. 여기서 눌러봐요</p>
 </div>
 
 <h3 class="grp">🌿 설정 창</h3>
@@ -159,13 +159,17 @@ a{color:var(--gr)}
 <div><div class="upg-pic"><small>탬퍼몽키 창</small><span class="upg-tm">업데이트</span></div><p>② [업데이트]<br>누르기</p></div>
 <div><div class="upg-pic"><span class="upg-ref">↻</span></div><p>③ 제타 탭<br>새로고침</p></div>
 </div>
-<div class="upg-ok">✅ 최신인지 확인: 탬퍼몽키 대시보드에 적힌 버전이 이 사이트 맨 위 버전(<b>v1.9.55</b>)이랑 같으면 끝<br><small>버튼이 [설치]로만 뜨면 아직 안 깐 거예요. 그냥 [설치] 누르면 돼요</small></div>
+<div class="upg-ok">✅ 최신인지 확인: 탬퍼몽키 대시보드에 적힌 버전이 이 사이트 맨 위 버전(<b>v1.9.56</b>)이랑 같으면 끝<br><small>버튼이 [설치]로만 뜨면 아직 안 깐 거예요. 그냥 [설치] 누르면 돼요</small></div>
 </div>
 
 <div class="card">
 <h2>📋 업데이트 기록</h2>
 <p class="note" style="margin:0 0 8px">이미 깔았으면 탬퍼몽키가 알아서 업데이트를 받아요. 바로 받고 싶으면 위 설치 버튼을 한 번 더 누르고 제타를 새로고침하세요</p>
-<h3 class="ver">v1.9.55 · 12/22 <span class="new">최신</span></h3>
+<h3 class="ver">v1.9.56 · 12/22 <span class="new">최신</span></h3>
+<ul>
+<li>입력 중 점 표시: 점을 꾹 누르고 있을 필요 없이 <b>톡 한 번 누르면</b> 쓰는 중인 글이 펼쳐지고, <b>다시 누르면</b> 점으로 돌아가요</li>
+</ul>
+<h3 class="ver">v1.9.55 · 12/22</h3>
 <ul>
 <li>입력 중 점 표시: 말풍선을 여러 개 보내는 캐릭터는 <b>다 쓴 말풍선부터 하나씩 바로 떠요</b>. 지금 쓰는 말풍선만 ●●●로 보여요 (전엔 전부 끝날 때까지 점만 보였음)</li>
 </ul>
@@ -307,12 +311,11 @@ document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelect
   function draw(){
     a.hidden=n<1; if(n>=1)a.innerHTML=m[0]+'<span class="t">18:43</span>';
     if(n>=2){b.className="b l";b.innerHTML=m[1]+'<span class="t">18:43</span>';cap.textContent="다 썼어요";}
-    else if(hold){b.className="b l";b.innerHTML=part[n];cap.textContent="누르는 동안만 보여요";}
+    else if(hold){b.className="b l";b.style.cursor="pointer";b.innerHTML=part[n];cap.textContent="다시 누르면 점으로 돌아가요";}
     else{b.className="b l td";b.innerHTML="<i></i><i></i><i></i>";cap.textContent=n?"다 쓴 말풍선은 바로 뜨고, 다음 걸 쓰는 중이에요":"답을 쓰는 중이에요";}
   }
-  function step(){clearTimeout(tm);draw();tm=setTimeout(function(){if(hold){step();return;}n=n>=2?0:n+1;step();},n>=2?3200:3600);}
-  b.addEventListener("pointerdown",function(e){if(n>=2)return;e.preventDefault();hold=true;draw();});
-  ["pointerup","pointercancel"].forEach(function(x){window.addEventListener(x,function(){if(!hold)return;hold=false;draw();});});
+  function step(){clearTimeout(tm);draw();tm=setTimeout(function(){if(hold){step();return;}n=n>=2?0:n+1;hold=false;step();},n>=2?3200:3600);}
+  b.addEventListener("click",function(){if(n>=2)return;hold=!hold;draw();});
   b.addEventListener("contextmenu",function(e){e.preventDefault();});
   step();
 })();
