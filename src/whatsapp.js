@@ -1,5 +1,3 @@
-
-
 // 왓츠앱 테마 (제타) — 유저스크립트 본체
 // 2026-11부터 제타 채팅방은 frame.pingpong.ai 프레임 안에서 그려짐 → 바깥 화면은 프레임을 화면 전체로 펼치고, 테마는 프레임 안에서 칠함
 (function () {
@@ -99,7 +97,7 @@
     setInterval(applyIkTop, 1500);
     function stateMsg() {
       var b = bgState();
-      return { __wa: "state", pick: localStorage.getItem("wa-theme-pick") || "classic", last: localStorage.getItem("wa-theme-last"), fs: +localStorage.getItem("wa-fs") || 0, nb: localStorage.getItem("wa-nb") || "yellow", nm: localStorage.getItem("wa-nm") || "on", pf: localStorage.getItem("wa-pf") || "off", ik: localStorage.getItem("wa-ik") || "off", ft: localStorage.getItem("wa-ft") || "pretendard", pp: localStorage.getItem("wa-pick-pos") || "", pn: localStorage.getItem("wa-panel-pos") || "", ph: localStorage.getItem("wa-pick-hide") || "off", ext: localStorage.getItem("wa-ext") || "", cn: (roomId() && localStorage.getItem("wa-cn:" + roomId())) || "", bg: b.bg, bgFrom: b.bgFrom, bgOk: true };
+      return { __wa: "state", pick: localStorage.getItem("wa-theme-pick") || "classic", last: localStorage.getItem("wa-theme-last"), fs: +localStorage.getItem("wa-fs") || 0, nb: localStorage.getItem("wa-nb") || "yellow", nm: localStorage.getItem("wa-nm") || "on", pf: localStorage.getItem("wa-pf") || "off", ik: localStorage.getItem("wa-ik") || "off", td: localStorage.getItem("wa-td") || "off", ft: localStorage.getItem("wa-ft") || "pretendard", pp: localStorage.getItem("wa-pick-pos") || "", pn: localStorage.getItem("wa-panel-pos") || "", ph: localStorage.getItem("wa-pick-hide") || "off", ext: localStorage.getItem("wa-ext") || "", cn: (roomId() && localStorage.getItem("wa-cn:" + roomId())) || "", bg: b.bg, bgFrom: b.bgFrom, bgOk: true };
     }
     window.addEventListener("message", function (e) {
       if (e.origin !== "https://frame.pingpong.ai" || !e.data || !e.data.__wa) return;
@@ -121,6 +119,7 @@
           if (e.data.nm) localStorage.setItem("wa-nm", e.data.nm);
           if (e.data.pf) localStorage.setItem("wa-pf", e.data.pf);
           if (e.data.ik) { localStorage.setItem("wa-ik", e.data.ik); applyIkTop(); }
+          if (e.data.td) localStorage.setItem("wa-td", e.data.td);
           if (e.data.ft) localStorage.setItem("wa-ft", e.data.ft);
           if (e.data.pp) localStorage.setItem("wa-pick-pos", e.data.pp);
           if (e.data.pn) localStorage.setItem("wa-panel-pos", e.data.pn);
@@ -343,6 +342,7 @@
     if (e.data.nm && e.data.nm !== NM) { NM = e.data.nm; applyNb(); }
     if (e.data.pf && e.data.pf !== PF) { PF = e.data.pf; applyNb(); }
     if (e.data.ik && e.data.ik !== IK) { IK = e.data.ik; applyNb(); }
+    if (e.data.td && e.data.td !== TD) { TD = e.data.td; try { sessionStorage.setItem("wa-td", TD); } catch (er) {} if (window.__waTd) window.__waTd(); }
     if (e.data.ft && e.data.ft !== FT && FONTS[e.data.ft]) { FT = e.data.ft; applyFt(); }
     if (e.data.pp && e.data.pp !== PP) { PP = e.data.pp; if (window.__waPlace) window.__waPlace(); }
     if (e.data.pn && e.data.pn !== PNL) { PNL = e.data.pn; }
@@ -440,7 +440,8 @@
   applyFt();
   applyExt();
   /* 내레이션 칸: 노랑(기본) / 투명 */
-  var NB = "yellow", NM = "on", PF = "off", IK = "off";
+  var NB = "yellow", NM = "on", PF = "off", IK = "off", TD = "off";
+  try { TD = sessionStorage.getItem("wa-td") || "off"; } catch (e) {}
   try { NB = sessionStorage.getItem("wa-nb") || "yellow"; NM = sessionStorage.getItem("wa-nm") || "on"; PF = sessionStorage.getItem("wa-pf") || "off"; IK = sessionStorage.getItem("wa-ik") || "off"; } catch (e) {}
   var nbv = document.createElement("style");
   nbv.id = "wa-nb";
@@ -707,6 +708,8 @@
       h += '<div class="wa-fsr"><span>아이콘</span><button type="button" data-ph="off" class="' + (PH !== "on" ? "on" : "") + '">보통</button><button type="button" data-ph="on" class="' + (PH === "on" ? "on" : "") + '">숨기기</button></div>';
       h += '<div class="wa-bgh">숨기면 화면 오른쪽 끝에 작은 손잡이로 남아요. 손잡이를 누르면 이 창이 열려요.' + (IK === "on" ? " (일코 모드에서는 자동으로 손잡이가 돼요)" : "") + "</div>";
       h += '<div class="wa-fsr"><span>일코 모드</span><button type="button" data-ik="on" class="' + (IK === "on" ? "on" : "") + '">켬</button><button type="button" data-ik="off" class="' + (IK !== "on" ? "on" : "") + '">끔</button></div>';
+      h += '<div class="wa-fsr"><span>입력 중 점 표시</span><button type="button" data-td="on" class="' + (TD === "on" ? "on" : "") + '">켬</button><button type="button" data-td="off" class="' + (TD !== "on" ? "on" : "") + '">끔</button></div>';
+      h += '<div class="wa-bgh">캐릭터가 답을 쓰는 동안 글자 대신 ●●●만 보이고, 다 쓰면 한 번에 떠요. 점을 꾹 누르고 있으면 그동안만 쓰는 중인 글이 보여요.</div>';
       h += "</div></div>";
       panel.innerHTML = h;
     }
@@ -756,6 +759,17 @@
         IK = ikb.getAttribute("data-ik");
         applyNb();
         tell({ __wa: "set", ik: IK });
+        /* 일코 모드를 켜면 입력 중 점 표시도 같이 켬(따로 끌 수 있음). 끌 때는 그대로 둠 */
+        if (IK === "on" && TD !== "on") { TD = "on"; try { sessionStorage.setItem("wa-td", TD); } catch (er) {} tell({ __wa: "set", td: TD }); if (window.__waTd) window.__waTd(); }
+        draw();
+        return;
+      }
+      var tdb = e.target.closest("button[data-td]");
+      if (tdb) {
+        TD = tdb.getAttribute("data-td");
+        try { sessionStorage.setItem("wa-td", TD); } catch (er) {}
+        tell({ __wa: "set", td: TD });
+        if (window.__waTd) window.__waTd();
         draw();
         return;
       }
@@ -983,7 +997,7 @@
     '#wa-pick-panel .wa-ftg button.on{box-shadow:0 0 0 2px var(--wa-gr);font-weight:700!important;}' +
     '#wa-pick-panel .wa-fsr span{flex:1;}#wa-pick-panel .wa-fsr b{min-width:22px;text-align:center;font-weight:700;color:var(--wa-tx);}' +
     '#wa-pick-panel .wa-fsr button{flex-direction:row;min-width:32px;height:28px;padding:0 8px;border-radius:999px;background:var(--wa-btn)!important;color:var(--wa-tx);font:700 13px Pretendard,sans-serif;justify-content:center;}' +
-    '#wa-pick-panel .wa-fsr button[data-bg].on,#wa-pick-panel .wa-fsr button[data-ik].on,#wa-pick-panel .wa-fsr button[data-pf].on,#wa-pick-panel .wa-fsr button[data-nm].on,#wa-pick-panel .wa-fsr button[data-nb].on,#wa-pick-panel .wa-fsr button[data-ph].on,#wa-pick-panel .wa-fsr button[data-lh].on,#wa-pick-panel .wa-fsr button[data-bw].on{box-shadow:0 0 0 2px var(--wa-gr);}#wa-pick-panel .wa-fsr+.wa-fsr{margin-top:8px;}#wa-pick-panel .wa-bgerr{margin:6px 4px 0;font:500 11px Pretendard,sans-serif;color:#D93025;}' +
+    '#wa-pick-panel .wa-fsr button[data-bg].on,#wa-pick-panel .wa-fsr button[data-ik].on,#wa-pick-panel .wa-fsr button[data-td].on,#wa-pick-panel .wa-fsr button[data-pf].on,#wa-pick-panel .wa-fsr button[data-nm].on,#wa-pick-panel .wa-fsr button[data-nb].on,#wa-pick-panel .wa-fsr button[data-ph].on,#wa-pick-panel .wa-fsr button[data-lh].on,#wa-pick-panel .wa-fsr button[data-bw].on{box-shadow:0 0 0 2px var(--wa-gr);}#wa-pick-panel .wa-fsr+.wa-fsr{margin-top:8px;}#wa-pick-panel .wa-bgerr{margin:6px 4px 0;font:500 11px Pretendard,sans-serif;color:#D93025;}' +
     /* 지문(기울임)과 대사 구분 강화: 지문은 회색·얇게·기울임 확실히, 대사는 진하게 */
     BUB + ' em,' + BUB + ' em *{font-style:italic!important;font-synthesis:style!important;font-weight:400!important;color:var(--wa-sub)!important;-webkit-text-fill-color:var(--wa-sub)!important;}' +
     '[data-sentry-component="NarratorBubble"] *{font-size:calc(var(--wa-fs,16px) - 1px)!important;}' +
@@ -1595,6 +1609,103 @@
     if (b) b.click();
   };
   window.addEventListener("keydown", window.__waEnter, true);
+
+  /* 입력 중 점 표시: 캐릭터가 답을 쓰는 동안 글자 대신 ●●● — 다 쓰면 한 번에 보여 줌. 점을 꾹 누르고 있으면 그동안만 보임.
+     제타 채팅 목록은 줄마다 자리를 계산해서 놓는 방식이라, 줄을 없애거나 끼워 넣지 않고 "답 줄 안쪽만 가리고 그 줄에 점을 그림".
+     뭔가 안 맞으면 숨기지 않고 원래대로 보여 줌(답이 안 보이는 일이 없게) */
+  var tds = D.createElement("style");
+  tds.id = "wa-td-css";
+  var TDG = "radial-gradient(circle,var(--wa-sub) 0 3.2px,transparent 3.7px)";
+  tds.textContent = 'html:not(.wa-td-peek) [data-wa-tdh]>*{display:none!important;}' +
+    '[data-wa-tdd]{-webkit-touch-callout:none;}[data-wa-tdd][data-wa-tdh]{touch-action:none;}' +
+    '[data-wa-tdd]::after{content:"";display:block;flex:none;align-self:flex-start;box-sizing:border-box;width:54px;height:34px;margin:3px 0 9px var(--wa-td-ml,12px);border-radius:14px;background-color:var(--wa-cb);box-shadow:0 1px .5px rgba(11,20,26,.13);cursor:pointer;' +
+    'background-image:' + TDG + ',' + TDG + ',' + TDG + ';background-size:8px 8px;background-repeat:no-repeat;background-position:13px 13px,23px 13px,33px 13px;animation:waTd 1.2s infinite ease-in-out;}' +
+    '@keyframes waTd{0%,60%,100%{background-position:13px 13px,23px 13px,33px 13px;}15%{background-position:13px 9px,23px 13px,33px 13px;}30%{background-position:13px 13px,23px 9px,33px 13px;}45%{background-position:13px 13px,23px 13px,33px 9px;}}';
+  (D.head || D.documentElement).appendChild(tds);
+  var td = { armed: false, t0: 0, len: -1, chg: 0, log: null, seen: 0, idle: false, block: false, ml: 0 };
+  function tdPeek(on) { D.documentElement.classList.toggle("wa-td-peek", !!on); }
+  function tdY(el) { var m = /translate3d\(\s*[-\d.]+px\s*,\s*([-\d.]+)px/.exec(el.getAttribute("style") || ""); return m ? +m[1] : NaN; }
+  function tdMine(it) {
+    if (it.querySelector('[data-sentry-component="RightTextContent"]')) return true;
+    return [].some.call(it.querySelectorAll(".message-context-menu-trigger"), function (b) { return /self-end|bg-bubble-user|bg-gray-sub3|bg-\[rgba\(62,62,65|bg-\[#DED6FF\]/.test(String(b.className)); });
+  }
+  function tdClear(keep) {
+    D.querySelectorAll("[data-wa-tdh],[data-wa-tdd]").forEach(function (c) {
+      if (keep && keep.h.indexOf(c) >= 0) { if (c !== keep.d && c.hasAttribute("data-wa-tdd")) c.removeAttribute("data-wa-tdd"); return; }
+      if (keep && c === keep.d) { c.removeAttribute("data-wa-tdh"); return; }
+      c.removeAttribute("data-wa-tdh"); c.removeAttribute("data-wa-tdd");
+    });
+  }
+  function tdTitle(w) { var sp = D.querySelector("#wa-iktitle span"); if (sp && sp.textContent !== w) sp.textContent = w; }
+  function tdEnd(show) {
+    var was = td.armed, first = D.querySelector("[data-wa-tdh]");
+    td.armed = false;
+    tdPeek(false);
+    tdClear(null);
+    tdTitle("온라인");
+    /* 글이 한 번에 뜰 때: 답이 화면보다 길면 첫 줄이 보이게 올려 줌 */
+    if (was && show && first) {
+      var go = function () {
+        try {
+          if (!first.isConnected) return;
+          var r = first.getBoundingClientRect();
+          if (r.height > innerHeight * 0.7) { first.style.scrollMarginTop = "64px"; first.scrollIntoView({ block: "start" }); }
+        } catch (e) {}
+      };
+      requestAnimationFrame(function () { requestAnimationFrame(go); });
+      setTimeout(go, 400);
+    }
+  }
+  function tdCheck() {
+    try {
+      if (TD !== "on") { if (td.armed || D.querySelector("[data-wa-tdh],[data-wa-tdd]")) tdEnd(false); td.log = null; return; }
+      var log = D.querySelector('[role="log"]');
+      if (!log) { if (td.armed) tdEnd(false); td.log = null; return; }
+      var now = Date.now();
+      if (log !== td.log) { if (td.armed) tdEnd(false); td.log = log; td.seen = now; td.idle = false; td.block = false; return; }
+      var sb = D.querySelector('[data-testid="chat-send-button"]');
+      var gen = !!(sb && sb.disabled); /* 제타는 답을 쓰는 동안 전송 버튼을 잠가 둠 */
+      var editing = !!D.querySelector("[data-wa-edit]");
+      if (!gen) { td.idle = true; td.block = false; }
+      if (!td.armed) {
+        if (gen && td.idle && !td.block && !editing && now - td.seen > 1500) { td.armed = true; td.t0 = now; td.len = -1; td.chg = now; td.ml = 0; }
+        else return;
+      }
+      if (!gen || editing) { tdEnd(true); return; }
+      var one = log.querySelector('div[style*="translate3d"]'), lc = one && one.parentElement;
+      if (!lc) { tdEnd(true); td.block = true; return; }
+      var kids = [].filter.call(lc.children, function (c) { return !isNaN(tdY(c)); }).sort(function (x, y) { return tdY(x) - tdY(y); });
+      var lastK = kids[kids.length - 1], total = parseFloat(lc.style.height) || 0;
+      var hide = [], host = null;
+      if (lastK && (!total || tdY(lastK) + lastK.offsetHeight >= total - 120)) {
+        for (var i = kids.length - 1; i >= 0; i--) { if (tdMine(kids[i])) { if (!hide.length) host = kids[i]; break; } hide.unshift(kids[i]); }
+        if (hide.length) host = hide[0];
+      }
+      var len = hide.reduce(function (n, c) { return n + (c.textContent || "").length; }, 0);
+      if (len !== td.len) { td.len = len; td.chg = now; }
+      if ((hide.length && now - td.chg > 30000) || (!hide.length && now - td.t0 > 60000) || now - td.t0 > 300000) { tdEnd(true); td.block = true; return; }
+      if (!td.ml) { var cb = log.querySelector('[data-sentry-component="LeftTextContent"] ' + BUB); if (cb) { var it0 = cb.closest('div[style*="translate3d"]'); var dx = it0 ? Math.round(cb.getBoundingClientRect().left - it0.getBoundingClientRect().left) : 0; if (dx > 0 && dx < 120) { td.ml = dx; D.documentElement.style.setProperty("--wa-td-ml", dx + "px"); } } }
+      tdClear({ h: hide, d: host });
+      hide.forEach(function (c) { if (!c.hasAttribute("data-wa-tdh")) c.setAttribute("data-wa-tdh", "1"); });
+      if (host && !host.hasAttribute("data-wa-tdd")) host.setAttribute("data-wa-tdd", "1");
+      tdTitle("입력 중…");
+    } catch (e) { try { tdEnd(true); td.block = true; } catch (e2) {} }
+  }
+  /* 점을 꾹 누르고 있는 동안만 쓰는 중인 글 보기 */
+  D.addEventListener("pointerdown", function (e) {
+    var t = e.target;
+    if (!td.armed || !t || !t.hasAttribute || !t.hasAttribute("data-wa-tdh") || !t.hasAttribute("data-wa-tdd")) return;
+    var r = t.getBoundingClientRect();
+    if (e.clientX > r.left + (td.ml || 12) + 70) return;
+    e.preventDefault();
+    try { t.setPointerCapture(e.pointerId); } catch (er) {}
+    tdPeek(true);
+  }, true);
+  ["pointerup", "pointercancel"].forEach(function (n) { window.addEventListener(n, function () { if (D.documentElement.classList.contains("wa-td-peek")) tdPeek(false); }, true); });
+  D.addEventListener("contextmenu", function (e) { var t = e.target; if (t && t.hasAttribute && t.hasAttribute("data-wa-tdd")) e.preventDefault(); }, true);
+  window.__waTd = tdCheck;
+  try { new MutationObserver(tdCheck).observe(D.body, { childList: true, subtree: true, characterData: true }); } catch (e) {}
+  setInterval(tdCheck, 500);
   }
   if (D.body && D.head) start();
   else D.addEventListener("DOMContentLoaded", start, { once: true });
@@ -1740,4 +1851,3 @@
   try { new MutationObserver(scope).observe(D.head || D.documentElement, { childList: true, subtree: true, characterData: true }); } catch (e) {}
   setInterval(scope, 1500);
 })();
-
