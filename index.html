@@ -52,6 +52,7 @@ a{color:var(--gr)}
 .upg-ok small{opacity:.7}
 .grp{font-size:14.5px;margin:16px 0 6px;color:var(--tx);border-top:1px dashed var(--line,rgba(0,0,0,.12));padding-top:12px}.card h2+.grp{border-top:0;padding-top:0;margin-top:4px}
 .demo{background:var(--bg);border-radius:12px;padding:10px 12px 12px;margin:12px 0 4px;box-shadow:inset 0 0 0 1px var(--line)}
+.demo-top{display:flex;align-items:center;gap:14px;background:var(--hb);color:var(--tx);margin:-10px -12px 10px;padding:8px 14px;border-radius:12px 12px 0 0;box-shadow:inset 0 -1px 0 var(--line)}.demo-bk{font-size:24px;line-height:1;margin-top:-3px}.demo-nm{flex:1;display:flex;flex-direction:column;line-height:1.25}.demo-nm b{font-size:15px}.demo-nm small{font-size:12px;color:var(--sub)}
 .demo-cap{width:fit-content;margin:0 auto 6px;background:var(--nb);color:var(--nt);font-size:12px;padding:3px 10px;border-radius:8px}
 .b.td{display:flex;align-items:center;gap:5px;padding:14px 14px;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
 .b.td i{display:block;width:7px;height:7px;border-radius:50%;background:var(--sub);animation:tdB 1.2s infinite ease-in-out}.b.td i:nth-child(2){animation-delay:.15s}.b.td i:nth-child(3){animation-delay:.3s}
@@ -125,10 +126,11 @@ a{color:var(--gr)}
 
 <h3 class="grp">🕶 일코</h3>
 <ul>
-<li><b>일코 모드</b> — zeta 표시·스냅샷·무료 버튼을 숨기고, 상단바에 <b>캐릭터 이름 + 온라인 + 통화 아이콘</b>이 떠서 진짜 왓츠앱 1:1 채팅처럼 보여요</li>
+<li><b>일코 모드</b> — zeta 표시·스냅샷·무료 버튼을 숨기고, 상단바에 <b>캐릭터 이름 + 온라인 + 통화 아이콘</b>이 떠서 진짜 왓츠앱 1:1 채팅처럼 보여요. 답을 쓰는 동안은 온라인이 <b>입력 중…</b>으로 바뀌어요</li>
 <li><b>입력 중 점 표시</b> — 캐릭터가 답을 쓰는 동안 글자 대신 ●●●만 보이고, 말풍선을 하나 다 쓸 때마다 떠요. 일코 모드를 켜면 같이 켜지고, 따로 켜고 끌 수도 있어요</li>
 </ul>
 <div class="demo" id="tdDemo" aria-label="입력 중 점 표시 예시">
+<div class="demo-top"><span class="demo-bk">‹</span><div class="demo-nm"><b>김젯시</b><small id="tdSub">입력 중…</small></div><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2.5"/><path d="M15 10.5l5-3v9l-5-3z"/></svg><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div>
 <div class="demo-cap" id="tdCap">답을 쓰는 중이에요</div>
 <div class="b r">오늘 몇 시에 끝나?<span class="t">18:42</span></div>
 <div class="b l" id="tdA" hidden></div>
@@ -308,7 +310,9 @@ document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelect
 (function(){
   var a=document.getElementById("tdA"),b=document.getElementById("tdB"),cap=document.getElementById("tdCap");if(!b)return;
   var m=["<em>시계를 한 번 보고 답한다.</em><br>7시쯤?","끝나면 바로 갈게. 저녁 같이 먹자."],part=["<em>시계를 한 번 보고 답한다.</em><br>7시","끝나면 바로 갈게. 저녁"],n=0,hold=false,tm=null;
+  var sub=document.getElementById("tdSub");
   function draw(){
+    if(sub)sub.textContent=n>=2?"온라인":"입력 중…";
     a.hidden=n<1; if(n>=1)a.innerHTML=m[0]+'<span class="t">18:43</span>';
     if(n>=2){b.className="b l";b.innerHTML=m[1]+'<span class="t">18:43</span>';cap.textContent="다 썼어요";}
     else if(hold){b.className="b l";b.style.cursor="pointer";b.innerHTML=part[n];cap.textContent="다시 누르면 점으로 돌아가요";}
