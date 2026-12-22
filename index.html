@@ -290,7 +290,7 @@ Object.keys(THEMES).forEach(function(k){
   pk.appendChild(b);
 });
 use("classic");
-document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab,.pane').forEach(e=>e.classList.remove('on'));t.classList.add('on');document.getElementById(t.dataset.p).classList.add('on')})
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab,.pane').forEach(e=>e.classList.remove('on'));t.classList.add('on');document.getElementById(t.dataset.p).classList.add('on')});
 (function(){
   var b=document.getElementById("tdB"),cap=document.getElementById("tdCap");if(!b)return;
   var full="<em>시계를 한 번 보고 답한다.</em><br>7시쯤? 끝나면 바로 갈게.",part="<em>시계를 한 번 보고 답한다.</em><br>7시쯤? 끝나",st="dots",hold=false,tm=null;
