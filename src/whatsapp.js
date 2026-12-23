@@ -406,6 +406,7 @@
     var c = "";
     if (EXT.lh === "narrow") c += "html body " + BUB + " *{line-height:1.36!important;}";
     if (EXT.lh === "wide") c += "html body " + BUB + " *{line-height:1.8!important;}";
+    if (EXT.bw === "narrow") c += "html body " + UBS + "{max-width:76%!important;}html body " + CBS + "{max-width:80%!important;}";
     if (EXT.bw === "wide") c += "html body " + UBS + "{max-width:94%!important;}html body " + CBS + "{max-width:96%!important;}";
     if (EXT.uc) c += "html body " + UBS + "{--wa-ub:" + EXT.uc + ";--wa-tx:#111B21;--wa-sub:#5B6770;--wa-em:#3B4A54;background-color:" + EXT.uc + "!important;}html body " + UBS + " *{color:#111B21!important;-webkit-text-fill-color:#111B21!important;}html body " + UBS + " em,html body " + UBS + " em *{color:#3B4A54!important;-webkit-text-fill-color:#3B4A54!important;}";
     exv.textContent = c;
@@ -703,7 +704,7 @@
       h += "</div>";
       /* 말풍선 */
       h += '<div class="wa-pane' + (TAB === 2 ? " on" : "") + '">';
-      h += seg("말풍선 너비", "data-bw", [["normal", "보통"], ["wide", "넓게"]], EXT.bw);
+      h += seg("말풍선 너비", "data-bw", [["narrow", "좁게"], ["normal", "보통"], ["wide", "넓게"]], EXT.bw);
       h += '<div class="wa-fsr"><span>내 말풍선 색</span><span class="wa-sw">';
       UCS.forEach(function (c) { h += '<button type="button" data-uc="' + c[0] + '" title="' + c[1] + '" class="' + (EXT.uc === c[0] ? "on" : "") + '" style="background:' + (c[0] || "var(--wa-ub)") + '!important">' + (c[0] ? "" : "기본") + "</button>"; });
       h += "</span></div>";
