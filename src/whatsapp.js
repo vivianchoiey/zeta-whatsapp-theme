@@ -165,6 +165,8 @@
       P + ':is([class*="bg-gray-sub"],[class*="bg-gray-9"],[class*="bg-gray-8"],[class*="bg-gray-7"],[class*="bg-[#2"]){background-color:var(--wa-cb)!important;}' +
       'header,[class*="sticky"][class*="top-0"],[class*="fixed"][class*="top-0"]{background-color:var(--wa-hb)!important;color:var(--wa-tx)!important;}' +
       'header *,[class*="sticky"][class*="top-0"] *,[class*="fixed"][class*="top-0"] *{color:var(--wa-tx)!important;-webkit-text-fill-color:var(--wa-tx)!important;}' +
+      // 플롯 소개 화면: 스크롤하면 윗줄 안에 제타가 까는 까만 판(인라인 배경) → 투명하게 해서 테마 윗줄 색이 보이게
+      P + 'header>div[class~="absolute"][style*="background-color"]:not(#wa_x){background-color:transparent!important;}' +
       P + '[class*="bg-white/"]:not([class*=":bg-white/"]):not(.pointer-events-none){background-color:var(--wa-btn)!important;}' +
       P + '[class*="bg-white/"] :is(input,textarea){background-color:transparent!important;}' +
       P + ':is(input,textarea,select):not([class*="bg-white/"] *){background-color:var(--wa-btn)!important;}' +
