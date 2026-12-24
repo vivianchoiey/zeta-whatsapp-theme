@@ -249,6 +249,10 @@
         tag(up(b, 2), "BodyView");
       }
     });
+    /* 상태창: 제타가 이름표를 없애서 바탕만 투명해지고 글씨는 흰색으로 남던 것 (말풍선이 아닌 my-3 어두운 칸) */
+    D.querySelectorAll('div[class~="my-3"][class~="rounded-12"][class~="bg-gray-main"]').forEach(function (b) {
+      if (!b.classList.contains("message-context-menu-trigger") && !b.closest('[data-sentry-component="NarratorBubble"],[role="dialog"]')) tag(b, "InfoBoxContentView");
+    });
     var dock = D.querySelector('[data-testid="chat-bottom-dock"]');
     if (dock) {
       /* 메시지 수정 중엔 ChatComposer 표시를 떼서, 제타킷 등이 수정창을 입력창으로 착각하지 않게 */
@@ -961,6 +965,8 @@
     "{max-width:90%!important;margin-left:6px!important;}}";
 
   var EXTRA =
+    /* 상태창: 좌우 여백을 똑같이 */
+    '[data-sentry-component="InfoBoxContentView"][class~="my-3"]{max-width:none!important;}' +
     /* 입력창: 흰 알약 + 초록 전송 */
     '[data-testid="composer-input-box"]{background:var(--wa-btn)!important;background-color:var(--wa-btn)!important;border:0!important;border-radius:24px!important;box-shadow:0 1px 1px rgba(0,0,0,.08)!important;}' +
     '[data-testid="chat-bottom-dock"] [class*="bg-linear-to-b"]{background:transparent!important;background-image:none!important;}' +
