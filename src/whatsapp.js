@@ -965,6 +965,9 @@
     "{max-width:90%!important;margin-left:6px!important;}}";
 
   var EXTRA =
+    /* 입력창 위 "에피소드 변경" 버튼: 글씨가 버튼에 바로 들어 있어 흐린 회색으로 남던 것 + 둘레 어두운 바탕 */
+    '[data-testid="chat-intro-select-open"]:not(#wa_x):not(#wa_y),[data-testid="chat-intro-select-open"]:not(#wa_x):not(#wa_y) *{color:' + TX + '!important;-webkit-text-fill-color:' + TX + '!important;}' +
+    'div:has(>[data-testid="chat-intro-select-open"]):not(#wa_x){background:var(--wa-btn)!important;background-color:var(--wa-btn)!important;border-color:var(--wa-line)!important;}' +
     /* 상태창: 좌우 여백을 똑같이 */
     '[data-sentry-component="InfoBoxContentView"][class~="my-3"]{max-width:none!important;}' +
     /* 입력창: 흰 알약 + 초록 전송 */
